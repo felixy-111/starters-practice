@@ -68,6 +68,9 @@ textarea.t{max-width:100%;min-height:80px}
 svg.scene{width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .pic{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pic img,.pic svg{width:100%;height:100%;object-fit:contain;display:block}
+/* 讀寫 P2：大圖固定在上方，題目往上滑作答 */
+.sticky-scene{position:sticky;top:64px;z-index:9;background:var(--card);padding:4px 0 8px;box-shadow:0 6px 8px -6px rgba(31,58,95,.25)}
+.sticky-scene svg.scene{height:40vh;width:100%}
 /* player */
 .player{position:sticky;top:64px;z-index:10;background:#fff;border:2px solid var(--mid);border-radius:14px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px rgba(31,58,95,.12)}
 .player .st{flex:1;min-width:160px;font-weight:600;color:var(--navy)}
@@ -203,7 +206,7 @@ body.printing #top,body.printing #kbd{display:none}
 <script src="data/items.js"></script>
 <script>
 "use strict";
-const APP_VER = "1.1.1";
+const APP_VER = "1.2.0";
 const DATA = window.STARTERS_DATA || {sets:[], colours:{}, modules:[]};
 const REC_KEY = "csq_records_v1", SET_KEY = "csq_settings_v1", PROG_KEY = "csq_progress_v1";
 const $ = s => document.querySelector(s);
@@ -608,7 +611,7 @@ function viewStart(setId){
 }
 function saveProgress(){ if(S.run) lsSet(PROG_KEY, S.run); }
 
-// 測驗步驟：各部分＋中間的「休息」「交給老師」畫面
+// 測驗步驟：各部分＋中間的「休息」「口說前」畫面
 function runSteps(set){
   const out=[]; let prev=null;
   set.parts.forEach(p=>{
@@ -620,7 +623,7 @@ function runSteps(set){
 }
 function stepLabel(set, st){
   if(st==="@break") return "休息";
-  if(st==="@handoff") return "交給老師";
+  if(st==="@handoff") return "口說";
   if(st==="@results") return "成績";
   const p=getPart(set, st); return p?p.title:st;
 }
@@ -666,7 +669,7 @@ function viewBreak(set){
 }
 function viewHandoff(set){
   elView.innerHTML=`<div class="card" style="text-align:center;padding:40px 16px">
-    <h1>讀寫寫完了！</h1><p style="font-size:22px">請把平板<b>交給老師</b>，<br>接下來是口說，老師會問你問題。</p>
+    <h1>讀寫寫完了！</h1><p style="font-size:22px">接下來是<b>口說</b>，老師會問你問題。</p>
     <div class="row" style="justify-content:center;margin-top:20px">
       <button class="btn pri" id="go">老師：開始口說評分</button>
       <button class="btn ghost" id="skip">這次先不考口說，直接看成績</button></div></div>`;
@@ -862,7 +865,7 @@ RENDER.yesNo = {
       ${isEx?`<span class="tag ex">範例</span>`:`<span class="qn">${it.n}</span>`}<div class="sent en">${esc(it.text)}</div>
       <div class="big2"><button class="btn en ${v==="yes"?"sel":""}" data-v="yes" ${isEx?"disabled":""} style="font-size:22px">yes</button><button class="btn en ${v==="no"?"sel":""}" data-v="no" ${isEx?"disabled":""} style="font-size:22px">no</button></div></div></div>`;
   },
-  html(set, part, ans){ return sceneSVG(part.scene, {})+part.examples.map(ex=>this.block(ex, ex.answer, true)).join("")+part.items.map(it=>this.block(it, ans[it.n], false)).join(""); },
+  html(set, part, ans){ return `<div class="sticky-scene">${sceneSVG(part.scene, {})}</div>`+part.examples.map(ex=>this.block(ex, ex.answer, true)).join("")+part.items.map(it=>this.block(it, ans[it.n], false)).join(""); },
   mount(root, set, part, ans){
     root.onclick=e=>{ const b=e.target.closest("[data-v]"); if(!b||b.disabled) return;
       const box=b.closest("[data-item]"), n=+box.dataset.item; ans[n]=b.dataset.v; saveProgress();

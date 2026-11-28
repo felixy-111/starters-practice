@@ -26,14 +26,17 @@ AUDIO = os.path.join(APP, "audio")
 CACHE = os.path.join(APP, "tools", "_cache")
 SR = 24000
 
+# 2026-11-29：這幾個高音質語音幾乎不理 say -r（120 和 200 只差兩成），實測比參考的 Starters 錄音快約四成。
+# 改成合成後用 atempo 整體放慢（不變調）；要再調慢就把 TEMPO 調小，再 --force 重做。
+TEMPO = 0.70
 ROLES = {
-    "adult": {"voice": "Ava (Premium)",      "rate": 150, "pitch": 1.00},
-    "boy":   {"voice": "Tom (Enhanced)",     "rate": 155, "pitch": 1.25},
-    "kim":   {"voice": "Zoe (Enhanced)",     "rate": 150, "pitch": 1.12},
-    "girl":  {"voice": "Zoe (Enhanced)",     "rate": 150, "pitch": 1.12},
+    "adult": {"voice": "Ava (Premium)",      "rate": 150, "pitch": 1.00, "tempo": TEMPO},
+    "boy":   {"voice": "Tom (Enhanced)",     "rate": 155, "pitch": 1.25, "tempo": TEMPO},
+    "kim":   {"voice": "Zoe (Enhanced)",     "rate": 150, "pitch": 1.12, "tempo": TEMPO},
+    "girl":  {"voice": "Zoe (Enhanced)",     "rate": 150, "pitch": 1.12, "tempo": TEMPO},
 }
 NARRATOR = "adult"
-LINE_GAP = 0.6     # 同一段對話裡，兩句台詞之間的停頓（秒）
+LINE_GAP = 1.0     # 同一段對話裡，兩句台詞之間的停頓（秒）
 INTRO_GAP = 1.5    # 開場白之後
 SAY_GAP = 0.8      # 題號 "One." 之後
 
@@ -63,6 +66,8 @@ def clip(role, text):
     af = f"aresample={SR}"
     if abs(p - 1) > 1e-6:
         af += f",asetrate={SR*p:.0f},aresample={SR},atempo={1/p:.5f}"
+    if abs(r.get("tempo", 1) - 1) > 1e-6:
+        af += f",atempo={r['tempo']:.3f}"
     # 去掉 say 自帶的頭尾空白，停頓長度改由程式控制
     af += ",silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
     run(["ffmpeg", "-y", "-i", aiff, "-af", af, "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", wav])
