@@ -1,7 +1,7 @@
 // Starters 考前練習 ── Service Worker（離線可用＋自動更新）
 // ⚠️ 改了 index.html、data/items.js、sw.js 或任何音檔／圖片，都要把 CACHE 的版號往上加，
 //    不然已經裝過的 iPad 會一直用舊檔案。
-const CACHE = "csq-v3";   // v3：媒體檔改成一個一個預存（單檔失敗不會害全部沒存到）
+const CACHE = "csq-v4";   // v4：備份還原加格式檢查、紀錄畫面全部跳脫；v3：媒體檔改成一個一個預存（單檔失敗不會害全部沒存到）
 const CORE = ["./", "index.html", "data/items.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 // 從題目資料算出要預先快取的圖片和音檔，加題組時不用手動維護清單。

@@ -203,7 +203,7 @@ body.printing #top,body.printing #kbd{display:none}
 <script src="data/items.js"></script>
 <script>
 "use strict";
-const APP_VER = "1.1.0";
+const APP_VER = "1.1.1";
 const DATA = window.STARTERS_DATA || {sets:[], colours:{}, modules:[]};
 const REC_KEY = "csq_records_v1", SET_KEY = "csq_settings_v1", PROG_KEY = "csq_progress_v1";
 const $ = s => document.querySelector(s);
@@ -363,7 +363,7 @@ function shapeSVG(o, opt){
     }
     if(o.pattern==="soccer") extra=`<path d="M${o.cx} ${o.cy-o.r*.38} l${o.r*.36} ${o.r*.26} l-${o.r*.14} ${o.r*.42} h-${o.r*.44} l-${o.r*.14} -${o.r*.42} z" fill="#222"/>`;
     const tag=o.id?` data-ballvis="${o.id}"`:"";
-    return `<g${tag}><circle cx="${o.cx}" cy="${o.cy}" r="${o.r}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"${dash}/>${extra}</g>`;
+    return `<g${tag}><circle cx="${o.cx}" cy="${o.cy}" r="${o.r}" fill="${esc(fill)}" stroke="${stroke}" stroke-width="2.5"${dash}/>${extra}</g>`;
   }
   if(o.shape==="rect") return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||"#ccc"}" stroke="${o.stroke||"none"}" stroke-width="2" rx="${o.rx||0}"/>`;
   if(o.shape==="line") return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.stroke||"#333"}" stroke-width="${o.sw||2}"/>`;
@@ -953,7 +953,7 @@ RENDER.speaking = {
       <div class="card"><h3 style="margin-top:0">另外觀察（不計分，寫進紀錄）</h3>
         <label class="lockrow"><span>會說 Sorry / Pardon（聽不懂時）</span><input type="checkbox" id="obSorry" ${sp.obs.sorry?"checked":""} style="width:28px;height:28px"></label>
         <label class="lockrow"><span>回答太小聲</span><input type="checkbox" id="obQuiet" ${sp.obs.quiet?"checked":""} style="width:28px;height:28px"></label>
-        <div class="lockrow"><span>沉默超過 5 秒的次數</span><span class="row"><button class="btn sm" id="silM">−</button><b id="silN" style="font-size:24px;min-width:30px;text-align:center">${sp.obs.silence}</b><button class="btn sm" id="silP">＋</button></span></div>
+        <div class="lockrow"><span>沉默超過 5 秒的次數</span><span class="row"><button class="btn sm" id="silM">−</button><b id="silN" style="font-size:24px;min-width:30px;text-align:center">${esc(sp.obs.silence)}</b><button class="btn sm" id="silP">＋</button></span></div>
         <label class="f" for="spNote">備註</label><textarea class="t" id="spNote" placeholder="例：Where's 會用手指，但 How many 要提示">${esc(sp.note)}</textarea>
       </div>`;
   },
@@ -1016,19 +1016,19 @@ function viewResult(rec, fresh){
     if(!t.any) return `<div class="card"><h3 style="margin-top:0">${esc(info.zh)} <span class="en muted">${esc(info.en)}</span></h3><div class="muted">${pp==="S"?"這次沒有考口說":"沒有資料"}</div></div>`;
     const sh=t.complete?shieldsFor(set, pp, t.score):null;
     return `<div class="card"><h3 style="margin-top:0">${esc(info.zh)} <span class="en muted">${esc(info.en)}</span></h3>
-      <div class="row" style="justify-content:space-between"><span class="scorebig">${t.score} / ${t.max}</span>
+      <div class="row" style="justify-content:space-between"><span class="scorebig">${esc(t.score)} / ${esc(t.max)}</span>
       <span>${sh?shieldIcons(sh)+` <b>${sh} 盾</b> <span class="tag">估算，非官方</span>`:`<span class="muted">${t.complete?"":"部分沒輸入，不估盾牌"}</span>`}</span></div></div>`;
   };
   const partRows=set.parts.filter(p=>p.type!=="speaking").map(p=>{
     const r=rec.parts[p.id]; if(!r) return `<tr><td>${esc(p.title)}</td><td colspan="3" class="muted">沒輸入</td></tr>`;
     const bad=(r.n-r.ok)>=2;
-    return `<tr><td>${esc(p.title)}</td><td style="width:40%"><div class="bar ${bad?"bad":""}"><i style="width:${r.ok/r.n*100}%"></i></div></td>
-      <td><b>${r.ok} / ${r.n}</b></td><td>${bad?`<span class="flag">優先練習</span>`:""}</td></tr>`;
+    return `<tr><td>${esc(p.title)}</td><td style="width:40%"><div class="bar ${bad?"bad":""}"><i style="width:${esc(r.ok/r.n*100)}%"></i></div></td>
+      <td><b>${esc(r.ok)} / ${esc(r.n)}</b></td><td>${bad?`<span class="flag">優先練習</span>`:""}</td></tr>`;
   }).join("");
   const wrongs=set.parts.filter(p=>p.type!=="speaking" && rec.parts[p.id]).map(p=>{
     const r=rec.parts[p.id];
-    const ws=(r.wrong||[]).map(w=>`<li>第 ${w.n} 題：${w.given!=null&&w.given!==""?`寫了「<span class="en">${esc(w.given)}</span>」→ `:""}正確是「<b class="en">${esc(w.answer)}</b>」</li>`).join("");
-    const ap=(r.approx||[]).map(w=>`<li style="background:#FFF7D6;border-radius:8px;padding:4px 8px;margin:4px 0">第 ${w.n} 題：打了「<b class="en">${esc(w.typed??w.given)}</b>」，正確是「<b class="en">${esc(w.correct??w.answer)}</b>」
+    const ws=(r.wrong||[]).map(w=>`<li>第 ${esc(w.n)} 題：${w.given!=null&&w.given!==""?`寫了「<span class="en">${esc(w.given)}</span>」→ `:""}正確是「<b class="en">${esc(w.answer)}</b>」</li>`).join("");
+    const ap=(r.approx||[]).map(w=>`<li style="background:#FFF7D6;border-radius:8px;padding:4px 8px;margin:4px 0">第 ${esc(w.n)} 題：打了「<b class="en">${esc(w.typed??w.given)}</b>」，正確是「<b class="en">${esc(w.correct??w.answer)}</b>」
       <span class="tag ok">近似，給分</span><br><span class="muted">官方手冊：聽力 P2 允許少量拼錯。但字母聽錯（G／J、A／E 這類）值得老師注意。</span></li>`).join("");
     if(!ws && !ap) return "";
     return `<h3>${esc(p.title)}</h3><ul>${ws}${ap}</ul>`;
@@ -1036,10 +1036,10 @@ function viewResult(rec, fresh){
   const sp=rec.speaking, spPart=set.parts.find(p=>p.type==="speaking");
   let spHTML="";
   if(sp && sp.sections && spPart){
-    spHTML=`<h2>口說細項</h2><div class="card"><table class="ptable">${spPart.sections.filter(s=>sp.sections[s.id]).map(s=>`<tr><td>${esc(s.title)}</td><td><b>${sp.sections[s.id].score} / ${sp.sections[s.id].max}</b></td></tr>`).join("")}</table>
-      <p>會說 Sorry / Pardon：<b>${sp.obs&&sp.obs.sorry?"會":"沒有"}</b>　太小聲：<b>${sp.obs&&sp.obs.quiet?"是":"否"}</b>　沉默超過 5 秒：<b>${sp.obs?sp.obs.silence:0} 次</b></p>
+    spHTML=`<h2>口說細項</h2><div class="card"><table class="ptable">${spPart.sections.filter(s=>sp.sections[s.id]).map(s=>`<tr><td>${esc(s.title)}</td><td><b>${esc(sp.sections[s.id].score)} / ${esc(sp.sections[s.id].max)}</b></td></tr>`).join("")}</table>
+      <p>會說 Sorry / Pardon：<b>${sp.obs&&sp.obs.sorry?"會":"沒有"}</b>　太小聲：<b>${sp.obs&&sp.obs.quiet?"是":"否"}</b>　沉默超過 5 秒：<b>${esc(sp.obs?sp.obs.silence:0)} 次</b></p>
       ${sp.note?`<p>備註：${esc(sp.note)}</p>`:""}
-      ${(()=>{ const low=[]; spPart.sections.forEach(s=>s.lines.forEach(l=>{ if(l.scored!==false && sp.items && sp.items[l.n]!==2) low.push(`<li><span class="en">${esc(l.say)}</span>：${sp.items[l.n]==null?"沒評":sp.items[l.n]+" 分"}</li>`); })); return low.length?`<h3>口說要加強的題目</h3><ul>${low.join("")}</ul>`:""; })()}
+      ${(()=>{ const low=[]; spPart.sections.forEach(s=>s.lines.forEach(l=>{ if(l.scored!==false && sp.items && sp.items[l.n]!==2) low.push(`<li><span class="en">${esc(l.say)}</span>：${sp.items[l.n]==null?"沒評":esc(sp.items[l.n])+" 分"}</li>`); })); return low.length?`<h3>口說要加強的題目</h3><ul>${low.join("")}</ul>`:""; })()}
       </div>`;
   }
   elView.innerHTML=`<h1>${fresh?"做完了！":""}成績 — ${esc(set.title)}</h1>
@@ -1060,17 +1060,17 @@ function viewRecords(){
   const rows=recs.map(r=>{
     const set=getSet(r.setId); if(!set) return `<tr><td>${esc(r.date)}</td><td colspan="6">（題組 ${esc(r.setId)} 已不存在）</td></tr>`;
     const t=paperTotals(set, r);
-    const cell=pp=>{ const x=t[pp]; if(!x.any) return `<td class="muted">—</td>`; const sh=x.complete?shieldsFor(set,pp,x.score):null; return `<td><b>${x.score}</b>/${x.max}${sh?`<br><span class="muted">${sh} 盾</span>`:""}</td>`; };
+    const cell=pp=>{ const x=t[pp]; if(!x.any) return `<td class="muted">—</td>`; const sh=x.complete?shieldsFor(set,pp,x.score):null; return `<td><b>${esc(x.score)}</b>/${esc(x.max)}${sh?`<br><span class="muted">${sh} 盾</span>`:""}</td>`; };
     return `<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(set.title)}<br><span class="tag ${r.mode==="paper"?"":"ok"}">${r.mode==="paper"?"紙本":"App"}</span></td>
       ${cell("L")}${cell("RW")}${cell("S")}
-      <td><button class="btn sm ghost" data-open="${r.id}">看</button>${S.teacher?` <button class="btn sm ghost" data-del="${r.id}" style="border-color:var(--red);color:var(--red)">刪除</button>`:""}</td></tr>`;
+      <td><button class="btn sm ghost" data-open="${esc(r.id)}">看</button>${S.teacher?` <button class="btn sm ghost" data-del="${esc(r.id)}" style="border-color:var(--red);color:var(--red)">刪除</button>`:""}</td></tr>`;
   }).join("");
   // 各部分跨次正確率
   const acc={};
   recs.forEach(r=>Object.entries(r.parts||{}).forEach(([pid,x])=>{ const a=acc[pid]=acc[pid]||{ok:0,n:0,times:0}; a.ok+=x.ok; a.n+=x.n; a.times++; }));
   const order=[]; DATA.sets.forEach(s=>s.parts.forEach(p=>{ if(p.type!=="speaking" && !order.find(o=>o.id===p.id)) order.push(p); }));
   const accRows=order.filter(p=>acc[p.id]).map(p=>{ const a=acc[p.id], pc=Math.round(a.ok/a.n*100);
-    return `<tr><td>${esc(p.title)}</td><td style="width:50%"><div class="bar ${pc<60?"bad":""}"><i style="width:${pc}%"></i></div></td><td><b>${pc}%</b> <span class="muted">（${a.ok}/${a.n}，${a.times} 次）</span></td></tr>`; }).join("");
+    return `<tr><td>${esc(p.title)}</td><td style="width:50%"><div class="bar ${pc<60?"bad":""}"><i style="width:${pc}%"></i></div></td><td><b>${pc}%</b> <span class="muted">（${esc(a.ok)}/${esc(a.n)}，${a.times} 次）</span></td></tr>`; }).join("");
   const spRecs=recs.filter(r=>r.speaking && r.speaking.max);
   const spRow=spRecs.length?(()=>{ const ok=spRecs.reduce((s,r)=>s+r.speaking.score,0), n=spRecs.reduce((s,r)=>s+r.speaking.max,0), pc=Math.round(ok/n*100);
     return `<tr><td>口說</td><td><div class="bar ${pc<60?"bad":""}"><i style="width:${pc}%"></i></div></td><td><b>${pc}%</b> <span class="muted">（${spRecs.length} 次）</span></td></tr>`; })():"";
@@ -1110,18 +1110,43 @@ function downloadBackup(){
   document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast(`已下載備份（${o.records.length} 筆紀錄）`);
 }
+// 備份檔是外來資料（可能被改過）：每筆紀錄照 buildRecord／紙本輸入的格式逐欄檢查，不合格整筆略過
+const ID_RE=/^[a-z0-9_-]{1,40}$/i;
+const isNum=v=>typeof v==="number" && Number.isFinite(v);
+const isStr=(v,max)=>typeof v==="string" && v.length<=max;
+const isObj=v=>v!==null && typeof v==="object" && !Array.isArray(v);
+const optStr=(v,max)=>v==null || isStr(v,max);
+function validRecord(r){
+  if(!isObj(r) || !isStr(r.id,40) || !ID_RE.test(r.id) || !isNum(r.ts) || !isStr(r.date,40) || !isStr(r.setId,40) || !ID_RE.test(r.setId)
+    || (r.mode!=="app" && r.mode!=="paper") || !isStr(r.student,100) || !isObj(r.parts)) return false;
+  const okParts=Object.entries(r.parts).every(([k,p])=>ID_RE.test(k) && isObj(p) && isNum(p.ok) && isNum(p.n)
+    && (p.wrong==null || (Array.isArray(p.wrong) && p.wrong.length<=100 && p.wrong.every(w=>isObj(w) && isNum(w.n) && isStr(w.given,200) && isStr(w.answer,200))))
+    && (p.approx==null || (Array.isArray(p.approx) && p.approx.length<=100 && p.approx.every(w=>isObj(w) && isNum(w.n)
+        && optStr(w.typed,200) && optStr(w.given,200) && optStr(w.correct,200) && optStr(w.answer,200) && (w.near==null || typeof w.near==="boolean")))));
+  if(!okParts) return false;
+  const sp=r.speaking;
+  if(sp==null) return true;
+  return isObj(sp) && isNum(sp.score) && isNum(sp.max) && (sp.mode==null || sp.mode==="paper")
+    && (sp.sections==null || (isObj(sp.sections) && Object.entries(sp.sections).every(([k,s])=>ID_RE.test(k) && isObj(s) && isNum(s.score) && isNum(s.max))))
+    && (sp.items==null || (isObj(sp.items) && Object.values(sp.items).every(isNum)))
+    && (sp.obs==null || (isObj(sp.obs) && ["sorry","quiet"].every(f=>sp.obs[f]==null || typeof sp.obs[f]==="boolean") && (sp.obs.silence==null || isNum(sp.obs.silence))))
+    && optStr(sp.note,2000);
+}
 function restoreFromFile(file){
   const rd=new FileReader();
   rd.onload=()=>{
     let o; try{ o=JSON.parse(rd.result); }catch(e){ return toast("讀不懂這個檔案"); }
     if(!o || o.app!=="cambridge-starters" || !Array.isArray(o.records)) return toast("這不是 Starters 練習的備份檔");
     const cur=loadRecords(), ids=new Set(cur.map(r=>r.id));
-    const add=o.records.filter(r=>r && r.id && !ids.has(r.id));
+    const valid=o.records.filter(validRecord), skipped=o.records.length-valid.length;
+    const add=valid.filter(r=>{ if(ids.has(r.id)) return false; ids.add(r.id); return true; });
     confirmBox(`備份檔裡有 <b>${o.records.length}</b> 筆紀錄，其中 <b>${add.length}</b> 筆是這台裝置沒有的。<br>要把它們加回來嗎？（現有紀錄不會被刪）`, "還原", ()=>{
       const merged=cur.concat(add).sort((a,b)=>(b.ts||0)-(a.ts||0));
       saveRecords(merged);
-      if(o.settings && typeof o.settings==="object"){ const st=loadSettings(); st.modules=Object.assign({}, o.settings.modules||{}, st.modules); saveSettings(st); }
-      toast(`已還原 ${add.length} 筆`); viewRecords();
+      if(isObj(o.settings)){ const st=loadSettings(), im={};
+        if(isObj(o.settings.modules)) Object.entries(o.settings.modules).forEach(([k,v])=>{ if(ID_RE.test(k) && typeof v==="boolean") im[k]=v; });
+        st.modules=Object.assign({}, im, st.modules); saveSettings(st); }
+      toast(`已還原 ${add.length} 筆${skipped?`（略過 ${skipped} 筆格式不對的紀錄）`:""}`); viewRecords();
     });
   };
   rd.readAsText(file);
