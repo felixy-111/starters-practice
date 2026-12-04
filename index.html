@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 #top .timer.over{background:var(--red)}
 #top select{font-size:15px;padding:6px;border-radius:8px;max-width:180px}
 #view{max-width:980px;margin:0 auto;padding:16px 16px 40px}
-#view.haskbd{padding-bottom:300px}
+#view.haskbd{padding-bottom:330px}
 h1{font-size:26px;color:var(--navy);margin:8px 0 12px}
 h2{font-size:21px;color:var(--navy);margin:18px 0 8px}
 h3{font-size:18px;color:var(--mid);margin:14px 0 6px}
@@ -156,6 +156,68 @@ svg.scene{width:100%;height:auto;display:block;background:#fff;border-radius:12p
 #toast.show{display:block}
 .lockrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
 .navbar{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+/* 練習關卡 */
+.bigpic{width:170px;height:170px;flex:none}
+.pbtns{display:flex;flex-direction:column;gap:8px}
+.pbtns small{font-size:13px;font-weight:400}
+.gslots{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px;min-height:70px}
+.gslot{min-width:58px;height:70px;padding:0 10px;border:none;border-bottom:4px solid var(--navy);background:#fff;border-radius:8px 8px 0 0;font-size:32px;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.gslot.bad{background:#fbe3e0;border-bottom-color:var(--red)}
+.gtiles{display:flex;gap:10px;flex-wrap:wrap}
+.gtile{min-width:64px;height:64px;padding:0 12px;border-radius:12px;border:2px solid var(--mid);background:var(--light);font-size:30px;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.gtile.used{visibility:hidden}
+.gtile.silent,.gslot.silent{color:#888}
+.gtile.silent{border-style:dashed}
+.gtile small,.gslot small{font-size:11px;font-family:-apple-system,"PingFang TC",sans-serif;color:var(--muted);margin-top:4px}
+.flash{animation:flash .5s ease both}
+@keyframes flash{0%{background:#fff}50%{background:#FFE27A;transform:scale(1.12)}100%{background:#e1f3e8}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{margin-top:12px;min-height:30px;font-size:19px}
+.okm{color:var(--ok);font-weight:700}
+.badm{color:var(--red);font-weight:700}
+.hintbox{background:#FFF7D6;border-left:6px solid #F5B041;border-radius:10px;padding:8px 12px;margin:6px 0}
+.prog{color:var(--muted);font-size:15px}
+.choice3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.choice3 button{border:3px solid var(--line);border-radius:12px;background:#fff;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:22px;font-family:"Helvetica Neue",Arial,sans-serif;min-height:52px;color:var(--ink)}
+.choice3 .pic{width:90px;height:90px;border:none}
+.choice3 button.no{opacity:.45;text-decoration:line-through;border-color:var(--red)}
+.choice3 button.yes{border-color:var(--ok);background:#e1f3e8}
+.sent0{font-size:26px;line-height:1.9}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:46px;padding:2px 10px;border:none;border-bottom:3px solid var(--navy);background:#fff;font-size:22px;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);border-radius:8px 8px 0 0;vertical-align:middle}
+.gap.active{background:#FFF7D6;box-shadow:0 0 0 3px #F5B041}
+.gap.right{background:#e1f3e8;border-bottom-color:var(--ok)}
+.gap.wrongg{background:#fbe3e0;border-bottom-color:var(--red)}
+.tk.hl{background:#FFE27A;border-radius:4px;box-shadow:0 0 0 2px #FFE27A}
+.wbox button.used{opacity:.4;text-decoration:line-through}
+.zhgl{color:var(--muted);font-size:16px;margin:0 0 6px}
+.sline4{display:flex;gap:10px;align-items:flex-start;margin:4px 0}
+.sline4 .btn{flex:none}
+.sline4 p{margin:0;flex:1}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kinds .btn{min-height:60px;font-size:17px;padding:6px}
+.kinds .btn.no{border-color:var(--red);color:var(--red);opacity:.6}
+.kinds .btn.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.unit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.unit .nm{flex:1;min-width:170px}
+.lvb small{display:block;font-size:13px;font-weight:400}
+.trend{display:flex;align-items:flex-end;gap:3px;height:40px}
+.trend i{display:block;width:10px;background:var(--mid);border-radius:2px 2px 0 0;min-height:3px}
+.trend i.bad{background:var(--red)}
+.fbline{margin:6px 0 0 10px;font-size:17px}
+@media (max-width:640px){
+  /* 手機：框框縮小、固定在上面，往下讀短文時還看得到 */
+  .stickbox{position:sticky;top:56px;z-index:9;background:var(--bg);padding:4px 0}
+  .stickbox .wbox{grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
+  .stickbox .wbox .pic{width:48px;height:48px}
+  .stickbox .wbox button{font-size:15px;padding:3px 2px}
+  .stickbox .hintbox{font-size:15px;padding:6px 10px}
+  .kinds{grid-template-columns:repeat(2,1fr)}
+  .bigpic{width:130px;height:130px}
+  .choice3 .pic{width:64px;height:64px}
+  .choice3 button{font-size:18px;padding:6px 4px}
+  .sent0{font-size:22px}
+}
 @media (max-width:640px){
   .opts3{gap:6px}
   .panels{grid-template-columns:1fr}
@@ -206,7 +268,7 @@ body.printing #top,body.printing #kbd{display:none}
 <script src="data/items.js"></script>
 <script>
 "use strict";
-const APP_VER = "1.2.0";
+const APP_VER = "1.3.0";
 const DATA = window.STARTERS_DATA || {sets:[], colours:{}, modules:[]};
 const REC_KEY = "csq_records_v1", SET_KEY = "csq_settings_v1", PROG_KEY = "csq_progress_v1";
 const $ = s => document.querySelector(s);
@@ -279,7 +341,7 @@ function playSeq(steps, cb){
     const st=steps[i++]; cb&&cb({step:st});
     if(st.wait){ waitTimer=setTimeout(next, st.wait); return; }
     a.onended=next; a.onerror=fail;
-    a.src=st.url;
+    a.src=st.url; a.defaultPlaybackRate=1; a.playbackRate=1;
     a.play().catch(err=>{
       // AbortError＝被下一次 src/play 打斷，不是真的播不出來
       if(err && err.name==="AbortError") return;
@@ -383,6 +445,19 @@ function shapeSVG(o, opt){
     return `<polygon points="${x+w},${y} ${x+w+d},${y-d} ${x+w+d},${y-d+h} ${x+w},${y+h}" fill="#9C6F22" stroke="#5a3d16" stroke-width="2"/>
       <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#B8862F" stroke="#5a3d16" stroke-width="2.5"/>
       <polygon points="${x},${y} ${x+d},${y-d} ${x+d-w*.22},${y-d-h*.12} ${x-w*.22},${y-h*.12}" fill="#C9973F" stroke="#5a3d16" stroke-width="2"/>`;
+  }
+  if(o.shape==="label"){   // 名牌（看圖回答的 Who 題）：以 (x,y) 為中心
+    const w=Math.max(60, String(o.text).length*16+24);
+    return `<g><rect x="${o.x-w/2}" y="${o.y-17}" width="${w}" height="34" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="2.5"/>
+      <text x="${o.x}" y="${o.y+8}" text-anchor="middle" font-family="Helvetica Neue,Arial" font-size="22" font-weight="700" fill="#1F3A5F">${esc(o.text)}</text></g>`;
+  }
+  if(o.shape==="mixbowl"){   // 攪拌碗＋打蛋器（讓「正在做蛋糕」看得出來）：以 (x,y) 為碗口中心
+    return `<g transform="translate(${o.x},${o.y}) scale(${o.s||1})">
+      <path d="M-14 -4 L22 -58" stroke="#888" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="25" cy="-64" rx="8" ry="14" fill="none" stroke="#888" stroke-width="3" transform="rotate(35 25 -64)"/>
+      <path d="M-46 0 Q-44 44 0 46 Q44 44 46 0 Z" fill="#7FB3E6" stroke="#1F3A5F" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="46" ry="10" fill="#F6E3B4" stroke="#1F3A5F" stroke-width="3"/>
+      <path d="M-20 0 q10 -6 20 0 q10 6 20 0" fill="none" stroke="#d9b870" stroke-width="3"/></g>`;
   }
   if(o.shape==="sleepdog"){   // ARASAAC 沒有「睡著的狗」，自己畫：趴著、閉眼、Z z z
     const x=o.x, y=o.y;
@@ -537,8 +612,8 @@ function renderTop(extra){
   }
   h+= S.teacher ? `<span class="chip teach" id="lockT" style="cursor:pointer">老師模式（點我鎖上）</span>` : "";
   elTop.innerHTML=h;
-  $("#goHome").onclick=()=>{ stopAudio(); viewHome(); };
-  const lk=$("#lockT"); if(lk) lk.onclick=()=>{ S.teacher=false; toast("已鎖上老師模式"); if(S.view==="run") viewRun(); else viewHome(); };
+  $("#goHome").onclick=()=>{ endPractice(); stopAudio(); viewHome(); };
+  const lk=$("#lockT"); if(lk) lk.onclick=()=>{ if(S.view!=="run") endPractice(); S.teacher=false; toast("已鎖上老師模式"); if(S.view==="run") viewRun(); else viewHome(); };
   const j=$("#jump"); if(j) j.onchange=()=>{ stopAudio(); S.run.idx=+j.value; saveProgress(); viewRun(); };
   clearInterval(timerIv);
   if($("#rwTimer")){ tickTimer(); timerIv=setInterval(tickTimer, 1000); }
@@ -562,7 +637,7 @@ function viewHome(){
       ${prog&&progSet?`<button class="btn navy" id="resume">繼續上次的測驗<small>${esc(progSet.title)}・${esc(prog.student||"")}・${esc(stepLabel(progSet, runSteps(progSet)[prog.idx]||""))}</small></button>`:""}
       ${mocks.map(s=>`<button class="btn pri" data-start="${s.id}">開始${esc(s.title)}<small>聽力 → 讀寫 → 口說，做完自動算分</small></button>`).join("")}
       <button class="btn" id="goRec">我的成績<small>每次測驗的分數和弱點</small></button>
-      <button class="btn" id="goPrac">練習關卡<small>一種題型一關（即將推出）</small></button>
+      <button class="btn" id="goPrac">練習關卡<small>拼字練功・讀句填空・看圖回答</small></button>
       <button class="btn" id="goListen">聽力播放<small>寫紙本考卷時用這裡播聽力</small></button>
     </div>
     <h2>老師區</h2>
@@ -683,7 +758,7 @@ function viewHandoff(set){
 let KB={field:null, onChange:null, digits:false, order:[]};
 function fieldHTML(key, val){ return `<button class="field" data-field="${key}">${esc(val||"")}</button>`; }
 function setupFields(root, opts){
-  KB={field:null, onChange:opts.onChange, onActivate:opts.onActivate, digits:!!opts.digits, order:[...root.querySelectorAll("[data-field]")].map(e=>e.dataset.field)};
+  KB={field:null, onChange:opts.onChange, onActivate:opts.onActivate, digits:!!opts.digits, space:!!opts.space, order:[...root.querySelectorAll("[data-field]")].map(e=>e.dataset.field)};
   root.querySelectorAll("[data-field]").forEach(el=>el.onclick=()=>activateField(el.dataset.field));
   showKbd();
   activateField(KB.order.find(k=>!opts.value(k)) || KB.order[0], true);
@@ -704,7 +779,7 @@ function showKbd(){
   const rows=[L.slice(0,7),L.slice(7,14),L.slice(14,21),L.slice(21)];
   const kb=$("#kbd");
   kb.innerHTML=(KB.digits?`<div class="kr">${"1234567890".split("").map(c=>`<button data-k="${c}">${c}</button>`).join("")}</div>`:"")+
-    rows.map((r,i)=>`<div class="kr">${r.map(c=>`<button data-k="${c}">${c}</button>`).join("")}${i===3?`<button class="w" data-k="back">⌫ 刪除</button><button class="w" data-k="next">下一格 →</button>`:""}</div>`).join("");
+    rows.map((r,i)=>`<div class="kr">${r.map(c=>`<button data-k="${c}">${c}</button>`).join("")}${i===3?`${KB.space?`<button class="w" data-k=" ">空格</button>`:""}<button class="w" data-k="back">⌫ 刪除</button><button class="w" data-k="next">下一格 →</button>`:""}</div>`).join("");
   kb.querySelectorAll("[data-k]").forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.k;
     if(k==="next"){ const i=KB.order.indexOf(KB.field); activateField(KB.order[(i+1)%KB.order.length]); }
     else kbType(k); });
@@ -717,7 +792,7 @@ document.addEventListener("keydown", e=>{
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   if(e.key==="Backspace"){ e.preventDefault(); kbType("back"); }
   else if(e.key==="Tab"||e.key==="Enter"){ e.preventDefault(); const i=KB.order.indexOf(KB.field); activateField(KB.order[(i+1)%KB.order.length]); }
-  else if(/^[a-zA-Z]$/.test(e.key) || (KB.digits && /^[0-9]$/.test(e.key))){ e.preventDefault(); kbType(e.key.toLowerCase()); }
+  else if(/^[a-zA-Z]$/.test(e.key) || (KB.digits && /^[0-9]$/.test(e.key)) || (KB.space && e.key===" ")){ e.preventDefault(); kbType(e.key.toLowerCase()); }
 });
 // 一般打字欄位：把按鍵套到字串上
 function applyKey(val, k){ val=val||""; if(k==="back") return val.slice(0,-1); if(val.length>=14) return val; return val+k; }
@@ -1059,7 +1134,7 @@ function viewResult(rec, fresh){
 // ====== 學習紀錄 ======
 function viewRecords(){
   S.view="records"; hideKbd(); renderTop();
-  const recs=loadRecords();
+  const all=loadRecords(), recs=all.filter(r=>r.mode!=="practice");
   const rows=recs.map(r=>{
     const set=getSet(r.setId); if(!set) return `<tr><td>${esc(r.date)}</td><td colspan="6">（題組 ${esc(r.setId)} 已不存在）</td></tr>`;
     const t=paperTotals(set, r);
@@ -1082,7 +1157,8 @@ function viewRecords(){
       <div class="muted" style="margin-top:6px">盾牌數是估算，非官方。</div></div>
       <h2>各題型正確率（全部紀錄合計）</h2><div class="card"><table class="ptable">${accRows}${spRow}</table>
       <div class="muted" style="margin-top:6px">低於 60% 標紅色。</div></div>`
-    :`<div class="card">還沒有紀錄。做完一次模擬考，或在老師區輸入紙本成績，就會出現在這裡。</div>`}
+    :`<div class="card">還沒有模擬考紀錄。做完一次模擬考，或在老師區輸入紙本成績，就會出現在這裡。</div>`}
+    ${practiceRecordsHTML(all)}
     <h2>備份／還原</h2>
     <div class="card"><div class="muted">紀錄只存在<b>這台裝置的這個瀏覽器</b>。換裝置、清瀏覽器資料、無痕視窗都會不見，上完課備份一次最保險。</div>
       <div class="row" style="margin-top:10px">
@@ -1103,7 +1179,7 @@ function viewRecords(){
   $("#bk").onclick=downloadBackup;
   $("#rs").onclick=needTeacher(()=>$("#rsFile").click());
   $("#rsFile").onchange=e=>{ const f=e.target.files[0]; if(f) restoreFromFile(f); e.target.value=""; };
-  $("#clr").onclick=needTeacher(()=>confirmBox("清除這台裝置上的<b>全部</b>測驗紀錄？<br>建議先按「下載備份檔」。", "全部清除", ()=>{ saveRecords([]); toast("已清除"); viewRecords(); }, true));
+  $("#clr").onclick=needTeacher(()=>confirmBox("清除這台裝置上的<b>全部</b>測驗和練習紀錄？<br>建議先按「下載備份檔」。", "全部清除", ()=>{ saveRecords([]); toast("已清除"); viewRecords(); }, true));
 }
 function downloadBackup(){
   const o={app:"cambridge-starters", ver:APP_VER, at:new Date().toISOString(), records:loadRecords(), settings:loadSettings()};
@@ -1119,7 +1195,17 @@ const isNum=v=>typeof v==="number" && Number.isFinite(v);
 const isStr=(v,max)=>typeof v==="string" && v.length<=max;
 const isObj=v=>v!==null && typeof v==="object" && !Array.isArray(v);
 const optStr=(v,max)=>v==null || isStr(v,max);
+// 練習關卡紀錄：{id, ts, date, mode:"practice", module, unit, level, ok, n, passed, hints, wrong:[{q,given,answer,tag}], tags:{標籤:次數}, student}
+function validPractice(r){
+  if(!isStr(r.module,40) || !ID_RE.test(r.module) || !isStr(r.unit,40) || !ID_RE.test(r.unit)
+    || !Number.isInteger(r.level) || r.level<0 || r.level>9 || !isNum(r.ok) || !isNum(r.n) || r.ok<0 || r.n<1 || r.ok>r.n
+    || (r.passed!=null && typeof r.passed!=="boolean") || (r.hints!=null && !isNum(r.hints)) || !optStr(r.student,100)) return false;
+  if(!Array.isArray(r.wrong) || r.wrong.length>100 || !r.wrong.every(w=>isObj(w) && isStr(w.q,200) && isStr(w.given,200) && isStr(w.answer,200)
+    && (w.tag==null || (isStr(w.tag,40) && ID_RE.test(w.tag))))) return false;
+  return isObj(r.tags) && Object.keys(r.tags).length<=100 && Object.entries(r.tags).every(([k,v])=>ID_RE.test(k) && isNum(v));
+}
 function validRecord(r){
+  if(isObj(r) && r.mode==="practice") return isStr(r.id,40) && ID_RE.test(r.id) && isNum(r.ts) && isStr(r.date,40) && validPractice(r);
   if(!isObj(r) || !isStr(r.id,40) || !ID_RE.test(r.id) || !isNum(r.ts) || !isStr(r.date,40) || !isStr(r.setId,40) || !ID_RE.test(r.setId)
     || (r.mode!=="app" && r.mode!=="paper") || !isStr(r.student,100) || !isObj(r.parts)) return false;
   const okParts=Object.entries(r.parts).every(([k,p])=>ID_RE.test(k) && isObj(p) && isNum(p.ok) && isNum(p.n)
@@ -1232,19 +1318,552 @@ function viewListen(){
   $("#home").onclick=()=>{ stopAudio(); viewHome(); };
 }
 
-// ====== 練習關卡（第一版只有選單；老師可先設定哪些關卡要開放）======
+// ====== 練習關卡（題目在 data/items.js 的 practice；老師決定哪幾關在家可以玩）======
+const PR = DATA.practice || {};
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+// 打散但不要剛好跟答案同順序（不然孩子不用想就排對了）
+function shuffleIdx(n, key){ const a=Array.from({length:n},(_,i)=>i); if(n<2) return a; let b, k=0; do{ b=shuffle(a); k++; }while(k<30 && key(b)===key(a)); return b; }
+function stripArt(s){ return norm(s).replace(/^(a|an|the)\s+/,""); }
+function canOpen(mid){ return S.teacher || !!loadSettings().modules[mid]; }
+function zhAllowed(){ return S.teacher || !!loadSettings().zhHome; }
+function bump(o,k){ o[k]=(o[k]||0)+1; }
+// 螢幕鍵盤打開時，把按鈕捲到鍵盤上面（手機上「確定」會被鍵盤蓋住）
+function keepAboveKbd(el){
+  const kb=$("#kbd"); if(!el || !kb.classList.contains("show")) return;
+  const r=el.getBoundingClientRect(), limit=innerHeight-kb.offsetHeight-12;
+  if(r.bottom>limit) window.scrollBy({top:r.bottom-limit});
+}
+// 寫到最後一格時，把「交卷」捲到鍵盤上面（等欄位自己的平滑捲動跑完）
+function lastFieldShowsCheck(k){ if(k===KB.order[KB.order.length-1]) setTimeout(()=>keepAboveKbd($("#check")), 450); }
+// RW3 弱點標籤：只算「真的排錯位置」的拼字規則（比對每個字母的位置），不是把整個字的規則都記一次
+function patPos(word, p){
+  const m=/^([aeiou])_e$/.exec(p);
+  if(m) return [word.lastIndexOf(m[1], word.length-2), word.length-1];
+  const i=word.indexOf(p); return i<0?[]:Array.from({length:p.length},(_,k)=>i+k);
+}
+function blamePatterns(w, given){
+  const bad=[]; for(let i=0;i<w.w.length;i++) if(given[i]!==w.w[i]) bad.push(i);
+  const out=w.pat.filter(p=>p==="short" ? bad.some(i=>/[aeiou]/.test(w.w[i])) : patPos(w.w,p).some(i=>bad.includes(i)));
+  return out.length?out:["other"];
+}
+function playClip(url, rate){
+  stopAudio(); const a=getClipEl(), mine=clipToken;
+  a.onended=null; a.onerror=()=>{ if(mine===clipToken) toast("播不出來：檢查音量後再按一次 🔊"); };
+  a.src=url; a.defaultPlaybackRate=rate||1; a.playbackRate=rate||1;
+  a.play().catch(err=>{ if(mine===clipToken && !(err && err.name==="AbortError")) toast("沒有聲音：按 🔊 再聽一次"); });
+}
+function levelName(mid, n){ const L=(PR[mid].levels||[]).find(l=>l.n===n); return L?L.zh:"第 "+n+" 關"; }
+function unitName(mid, unit){
+  const M=PR[mid]; if(!M) return unit;
+  if(mid==="RW3"){ const s=M.sets.find(x=>x.id===unit); return s?s.zh:unit; }
+  if(mid==="RW4"){ const t=M.texts.find(x=>x.id===unit); return t?t.heading:unit; }
+  if(mid==="RW5"){ const g=M.drill.find(x=>x.id===unit); if(g) return "問句類型 "+g.zh; const s=M.stories.find(x=>x.id===unit); return s?"故事："+s.title:unit; }
+  return unit;
+}
+function tagLabel(mid, k){
+  const M=PR[mid]||{};
+  if(mid==="RW3" && M.patterns && M.patterns[k]) return M.patterns[k].label;
+  if(mid==="RW4" && M.cues && M.cues[k]) return M.cues[k].zh;
+  if(mid==="RW5" && M.kinds && M.kinds[k]) return M.kinds[k].zh;
+  return k;
+}
+function savePractice(R, ok, n, wrong, tags, hints){
+  const rec={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:Date.now(), date:todayTaipei(), mode:"practice",
+    module:R.mid, unit:R.unit, level:R.level, ok, n, passed:n>0 && ok/n>=0.8, hints:hints||0, wrong:wrong.slice(0,100), tags, student:loadSettings().lastStudent||""};
+  const all=loadRecords(); all.unshift(rec); saveRecords(all); return rec;
+}
+function bestOf(recs, mid, unit, level){
+  let best=null; recs.forEach(r=>{ if(r.mode==="practice" && r.module===mid && r.unit===unit && r.level===level && (!best || r.ok/r.n>best.ok/best.n)) best=r; }); return best;
+}
+function prHead(R, extra){
+  return `<div class="row" style="justify-content:space-between"><h1 style="margin:4px 0">${esc(PR[R.mid].title)}・${esc(levelName(R.mid, R.level))}</h1>
+    <button class="btn ghost sm" id="prQuit">← 回關卡選單</button></div>
+    <div class="prog">${esc(unitName(R.mid, R.unit))}${extra?"・"+extra:""}</div>`;
+}
+// 離開練習（回首頁、鎖老師模式）時取消還在等的計時器，避免舊題目的聲音或畫面跑出來
+function endPractice(){ if(S.pr){ clearTimeout(S.pr.timer); S.pr.tok=(S.pr.tok||0)+1; S.pr=null; } }
+function bindQuit(){ const q=$("#prQuit"); if(q) q.onclick=()=>{ const mid=S.pr&&S.pr.mid; if(S.pr) clearTimeout(S.pr.timer); stopAudio(); S.pr=null; viewModule(mid); }; }
+
 function viewPractice(){
-  S.view="practice"; hideKbd(); renderTop();
+  S.view="practice"; S.pr=null; stopAudio(); hideKbd(); renderTop();
   const st=loadSettings();
+  const ready=DATA.modules.filter(m=>PR[m.id]);
+  const vis=ready.filter(m=>S.teacher || st.modules[m.id]);
   elView.innerHTML=`<h1>練習關卡</h1>
-    <div class="instr"><div class="zh">一種題型一關，下一版推出。</div><div class="muted">${S.teacher?"老師：可以先設定每一關要不要開放給孩子（關卡做好後生效）。":"老師開放的關卡做好之後就能玩。"}</div></div>
-    <div class="card">${DATA.modules.map(m=>{ const on=!!st.modules[m.id];
-      return `<div class="lockrow"><span><b>${esc(m.zh)}</b><br><span class="muted">即將推出${on?"・老師已開放":""}</span></span>
-        ${S.teacher?`<button class="btn sm ${on?"pri":"ghost"}" data-m="${m.id}">${on?"已開放":"未開放"}</button>`:`<span class="tag">${on?"已開放":"未開放"}</span>`}</div>`; }).join("")}</div>
+    <div class="instr"><div class="zh">${S.teacher?"老師：下面可以設定孩子在家能玩哪幾關。":"選一關開始練習！"}</div></div>
+    ${vis.length?`<div class="menu">${vis.map(m=>`<button class="btn pri" data-go="${esc(m.id)}">${esc(PR[m.id].title)}<small>${esc(PR[m.id].sub)}</small></button>`).join("")}</div>`
+      :`<div class="card">老師還沒有開放練習關卡。</div>`}
+    ${S.teacher?`<h2>在家開放設定</h2><div class="card">${DATA.modules.map(m=>{ const on=!!st.modules[m.id];
+        return `<div class="lockrow"><span><b>${esc(PR[m.id]?PR[m.id].title:m.zh)}</b>${PR[m.id]?`<br><span class="muted">${esc(m.zh)}</span>`:`<br><span class="muted">即將推出</span>`}</span>
+          <button class="btn sm ${on?"pri":"ghost"}" data-m="${esc(m.id)}">${on?"在家可以玩":"在家不開放"}</button></div>`; }).join("")}
+      <div class="lockrow"><span><b>讀句填空：在家可以看「中文」</b><br><span class="muted">不開放時，只有老師模式看得到中文按鈕</span></span>
+        <button class="btn sm ${st.zhHome?"pri":"ghost"}" id="zhHome">${st.zhHome?"可以看":"不能看"}</button></div></div>`
+    :`<h2>即將推出</h2><div class="card">${DATA.modules.filter(m=>!PR[m.id]).map(m=>`<div class="lockrow"><span>${esc(m.zh)}</span><span class="tag">即將推出</span></div>`).join("")}</div>`}
     <div class="row"><button class="btn ghost" id="home">回首頁</button>${S.teacher?"":`<button class="btn ghost" id="t">老師設定開放</button>`}</div>`;
   $("#home").onclick=viewHome;
   const t=$("#t"); if(t) t.onclick=()=>askPin(viewPractice);
+  elView.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>viewModule(b.dataset.go));
   elView.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ const s=loadSettings(); s.modules[b.dataset.m]=!s.modules[b.dataset.m]; saveSettings(s); viewPractice(); });
+  const z=$("#zhHome"); if(z) z.onclick=()=>{ const s=loadSettings(); s.zhHome=!s.zhHome; saveSettings(s); viewPractice(); };
+}
+
+// 一個練習模組的關卡選單：每個單元 × 每個等級，旁邊顯示目前最好的成績
+function viewModule(mid){
+  if(!PR[mid] || !canOpen(mid)) return viewPractice();
+  S.view="module"; S.pr=null; stopAudio(); hideKbd(); renderTop(); window.scrollTo(0,0);
+  const M=PR[mid], recs=loadRecords();
+  let units;
+  if(mid==="RW3") units=M.sets.map(s=>({id:s.id, zh:s.zh, en:s.words.map(w=>w.w).join(" · "), lv:[1,2,3]}));
+  else if(mid==="RW4") units=M.texts.map(t=>({id:t.id, zh:t.heading, en:"", lv:[0,1,2]}));
+  else units=[...M.drill.map(g=>({id:g.id, zh:"問句類型 "+g.zh, en:`${g.items.length} 題`, lv:[1]})), ...M.stories.map(s=>({id:s.id, zh:"故事："+s.title, en:"5 題", lv:[2]}))];
+  elView.innerHTML=`<h1>${esc(M.title)}</h1><div class="muted">${esc(M.sub)}</div>
+    <div class="instr">${M.levels.map(l=>`<div><b>${esc(l.zh)}</b>：${esc(l.desc)}</div>`).join("")}</div>
+    <div class="card">${units.map(u=>`<div class="unit"><div class="nm"><b class="${mid==="RW3"?"":"en"}">${esc(u.zh)}</b>${u.en?`<br><span class="muted en">${esc(u.en)}</span>`:""}</div>
+      ${u.lv.map(n=>{ const b=bestOf(recs, mid, u.id, n);
+        return `<button class="btn lvb ${b&&b.passed?"pri":""}" data-u="${esc(u.id)}" data-l="${n}">${esc(levelName(mid,n))}<small>${b?`${b.passed?"✓ ":""}最好 ${esc(b.ok)}/${esc(b.n)}`:"還沒玩"}</small></button>`; }).join("")}</div>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="back">← 練習關卡</button></div>`;
+  $("#back").onclick=viewPractice;
+  elView.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>startPractice(mid, b.dataset.u, +b.dataset.l));
+}
+function startPractice(mid, unit, level){
+  S.view="prun"; stopAudio(); hideKbd(); renderTop();
+  if(mid==="RW3") return RW3P.start(PR.RW3.sets.find(s=>s.id===unit), level);
+  if(mid==="RW4") return RW4P.start(PR.RW4.texts.find(t=>t.id===unit), level);
+  if(mid==="RW5"){ const g=PR.RW5.drill.find(x=>x.id===unit); return g?RW5P.startDrill(g):RW5P.startStory(PR.RW5.stories.find(x=>x.id===unit)); }
+}
+// 一輪結束：分數＋錯的地方＋弱點標籤
+function viewPracResult(rec, R){
+  S.view="presult"; stopAudio(); hideKbd(); renderTop(); window.scrollTo(0,0);
+  const M=PR[rec.module], lvs=M.levels.map(l=>l.n), nextLv=lvs[lvs.indexOf(rec.level)+1];
+  const hasNext=nextLv!=null && !(rec.module==="RW5");
+  const tags=Object.entries(rec.tags||{}).sort((a,b)=>b[1]-a[1]);
+  elView.innerHTML=`<h1>${rec.ok===rec.n?"全部答對！":"做完了！"}</h1>
+    <div class="card"><div class="muted">${esc(M.title)}・${esc(unitName(rec.module, rec.unit))}・${esc(levelName(rec.module, rec.level))}</div>
+      <div class="scorebig">${esc(rec.ok)} / ${esc(rec.n)}</div>
+      <div>${rec.passed?`<span class="tag ok">過關</span>`:`<span class="tag red">再練一次</span>`}${rec.hints?` <span class="tag">按了 ${esc(rec.hints)} 次 🔊 提示</span>`:""}</div>
+      <div class="muted" style="margin-top:6px">分數算「第一次就答對」的題數；錯的題目已經在最後重新練過。</div></div>
+    ${rec.wrong.length?`<h2>第一次錯的</h2><div class="card"><ul>${rec.wrong.map(w=>`<li><span class="en">${esc(w.q)}</span>：${w.given?`寫了「<span class="en">${esc(w.given)}</span>」→ `:""}正確是「<b class="en">${esc(w.answer)}</b>」${w.tag?` <span class="tag">${esc(tagLabel(rec.module, w.tag))}</span>`:""}</li>`).join("")}</ul></div>`:""}
+    ${tags.length?`<h2>要多注意</h2><div class="card">${tags.map(([k,v])=>`<span class="tag red" style="font-size:16px;margin:3px">${esc(tagLabel(rec.module,k))} 錯 ${esc(v)} 次</span>`).join("")}
+      ${rec.module==="RW3"?`<div style="margin-top:8px">${tags.slice(0,3).map(([k])=>M.patterns[k]?`<div class="hintbox">💡 ${esc(M.patterns[k].hint)}</div>`:"").join("")}</div>`:""}</div>`:""}
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="back">← 關卡選單</button><button class="btn" id="again">再玩一次</button>
+      ${hasNext?`<button class="btn pri" id="nextLv">下一關：${esc(levelName(rec.module, nextLv))} →</button>`:""}</div>`;
+  $("#back").onclick=()=>viewModule(rec.module);
+  $("#again").onclick=()=>startPractice(rec.module, rec.unit, rec.level);
+  const nx=$("#nextLv"); if(nx) nx.onclick=()=>startPractice(rec.module, rec.unit, nextLv);
+}
+
+// ---------- RW3 拼字練功 ----------
+// 第 1 關的「音塊」＝一個聲音一塊（oa、sh、ck、er、pp…），字尾不發音的 e 寫成 "_e"。
+// 只播「整個單字」的音檔：TTS 單獨唸音塊會唸錯（單字大冒險踩過）。
+const RW3P = {
+  start(set, level){
+    S.pr={mid:"RW3", unit:set.id, level, set, queue:set.words.map((_,i)=>i), firstWrong:{}, blame:{}, retried:{}, hinted:{}, hints:0, count:0, tok:0};
+    if(level===3) return this.exam(set.words.map((_,i)=>i), true);
+    this.next();
+  },
+  toks(w){ return S.pr.level===1 ? w.g.slice() : w.w.split(""); },
+  next(){
+    const R=S.pr; if(!R.queue.length) return this.finish();
+    clearTimeout(R.timer); stopAudio(); R.tok=(R.tok||0)+1;
+    R.cur=R.queue.shift(); R.placed=[]; R.tries=0; R.fb=""; R.lock=false; R.count++;
+    const w=R.set.words[R.cur]; R.ans=this.toks(w);
+    R.pool=shuffleIdx(R.ans.length, a=>a.map(i=>R.ans[i]).join("|")).map(i=>R.ans[i]);
+    R.isRetry=!!R.retried[w.w];
+    this.render();
+    if(R.level===1) playClip(w.audio, 0.75);
+  },
+  tile(t){ return t==="_e"?`e<small>不發音</small>`:esc(t); },
+  render(){
+    const R=S.pr, w=R.set.words[R.cur], left=R.queue.length;
+    elView.innerHTML=`${prHead(R, `${R.isRetry?"再練一次錯的字":"第 "+R.count+" 題"}・後面還有 ${left} 題`)}
+      <div class="card" id="pcard">
+        <div class="row" style="gap:16px;align-items:center">
+          <div class="pic bigpic">${picHTML(w.pic)}</div>
+          <div class="pbtns">${R.level===1?`<button class="btn pri" data-a="slow">🐢 慢慢聽</button><button class="btn" data-a="norm">🔊 再聽一次</button>`
+            :`<button class="btn" data-a="hint">🔊 聽單字<small>（會記成「用了提示」）</small></button>`}</div>
+        </div>
+        <div class="muted" style="margin-top:10px">${R.level===1?"點下面的音塊，照聲音的順序排好。":"點字母排成單字。"}點格子裡的可以退回去。</div>
+        <div class="gslots" id="slots">${R.ans.map((_,j)=>{ const p=R.placed[j], t=p!=null?R.pool[p]:null;
+          return `<button class="gslot ${t==="_e"?"silent":""}" data-slot="${j}">${t!=null?this.tile(t):""}</button>`; }).join("")}</div>
+        <div class="gtiles" id="tiles">${R.pool.map((t,i)=>`<button class="gtile ${t==="_e"?"silent":""} ${R.placed.includes(i)?"used":""}" data-tile="${i}">${this.tile(t)}</button>`).join("")}</div>
+        <div class="fb" id="fb">${R.fb}</div>
+      </div>`;
+    bindQuit();
+    $("#pcard").onclick=e=>this.click(e);
+  },
+  click(e){
+    const R=S.pr, w=R.set.words[R.cur];
+    const a=e.target.closest("[data-a]"), t=e.target.closest("[data-tile]"), s=e.target.closest("[data-slot]"), nx=e.target.closest("#nextW");
+    if(nx) return this.next();
+    if(a){ const k=a.dataset.a;
+      if(k==="hint"){ R.hints++; R.hinted[w.w]=true; }
+      return playClip(w.audio, k==="slow"?0.75:1); }
+    if(R.lock) return;
+    if(t){ const i=+t.dataset.tile; if(R.placed.includes(i) || R.placed.length>=R.ans.length) return; R.placed.push(i); }
+    else if(s){ const j=+s.dataset.slot; if(j>=R.placed.length) return; R.placed.splice(j,1); }
+    else return;
+    this.render();
+    if(R.placed.length===R.ans.length) this.check();
+  },
+  check(){
+    const R=S.pr, w=R.set.words[R.cur], got=R.placed.map(i=>R.pool[i]);
+    const bad=got.findIndex((t,j)=>t!==R.ans[j]);
+    const slots=[...document.querySelectorAll("#slots .gslot")];
+    if(bad<0){
+      R.lock=true;
+      slots.forEach((el,j)=>{ el.style.animationDelay=(j*0.22)+"s"; el.classList.add("flash"); });
+      const tok=R.tok;   // 播放前確認還停在同一個字（孩子可能已經按了「下一題」）
+      R.timer=setTimeout(()=>{ if(S.pr===R && R.tok===tok) playClip(w.audio, 1); }, slots.length*220);
+      R.fb=`<span class="okm">✓ 答對了！</span> <b class="en" style="font-size:24px">${esc(w.w)}</b>
+        <div style="margin-top:10px"><button class="btn pri" id="nextW">${R.queue.length?"下一題 →":"看成績 →"}</button></div>`;
+      $("#fb").innerHTML=R.fb;
+      return;
+    }
+    R.tries++;
+    if(R.firstWrong[w.w]==null){ R.firstWrong[w.w]=got.map(t=>t.replace("_","")).join(""); R.blame[w.w]=blamePatterns(w, R.firstWrong[w.w]); }
+    if(!R.retried[w.w]){ R.retried[w.w]=true; R.queue.push(R.cur); }
+    const P=PR.RW3.patterns;
+    const blamed=blamePatterns(w, got.map(t=>t.replace("_","")).join(""));
+    R.fb=`<span class="badm">還不對，再聽一次、再排一次</span>${blamed.map(p=>P[p]?`<div class="hintbox">💡 ${esc(P[p].hint)}</div>`:"").join("")}
+      ${R.tries>=3?`<div class="hintbox">答案是 <b class="en">${esc(w.w)}</b>，照著排一次</div>`:""}`;
+    $("#slots").classList.add("shake"); if(slots[bad]) slots[bad].classList.add("bad");
+    $("#fb").innerHTML=R.fb; R.lock=true;
+    const tok=R.tok;
+    R.timer=setTimeout(()=>{ if(S.pr!==R || R.tok!==tok) return; R.lock=false; R.placed=R.placed.slice(0,bad); this.render(); }, 1100);
+  },
+  finish(){
+    const R=S.pr, ws=R.set.words, bad=ws.filter(w=>R.firstWrong[w.w]!=null), tags={};
+    bad.forEach(w=>R.blame[w.w].forEach(p=>bump(tags,p)));
+    const rec=savePractice(R, ws.length-bad.length, ws.length, bad.map(w=>({q:w.w, given:R.firstWrong[w.w], answer:w.w, tag:R.blame[w.w][0]})), tags, R.hints);
+    S.pr=null; viewPracResult(rec);
+  },
+  // 第 3 關：跟考卷一樣，一頁 5 題、沒有聲音，交卷才對答案
+  exam(idxs, first){
+    const R=S.pr; R.examIdx=idxs; R.examFirst=first; R.eAns={}; R.eOrder={}; R.eDone=false;
+    idxs.forEach(i=>{ const w=R.set.words[i], L=w.w.split(""); R.eOrder[i]=shuffleIdx(L.length, a=>a.map(k=>L[k]).join("")).map(k=>L[k]); R.eAns[i]=[]; });
+    this.examRender();
+  },
+  examBlock(i){
+    const R=S.pr, w=R.set.words[i], L=R.eOrder[i], o=R.eAns[i];
+    return `<div class="item" data-ei="${i}"><div class="tf" style="align-items:flex-start"><div class="pic">${picHTML(w.pic)}</div>
+      <div><div class="slots">${L.map((_,j)=>`<button class="slot" data-es="${j}">${o[j]!=null?esc(L[o[j]]):""}</button>`).join("")}</div>
+      <div class="tiles">${L.map((c,j)=>`<button class="tile ${o.includes(j)?"used":""}" data-et="${j}">${esc(c)}</button>`).join("")}</div>
+      <div class="fbline" data-efb="${i}"></div></div></div></div>`;
+  },
+  examRender(){
+    const R=S.pr;
+    elView.innerHTML=`${prHead(R, R.examFirst?"跟考卷一樣，做完再交卷":"再練一次錯的字")}
+      <div class="instr"><div class="zh">看圖，用給的字母拼出單字。</div><div class="en">Look at the pictures. Look at the letters. Write the words.</div></div>
+      <div id="ebody">${R.examIdx.map(i=>this.examBlock(i)).join("")}</div>
+      <div class="navbar"><span></span><button class="btn pri" id="eSubmit">${R.examFirst?"交卷 →":"對答案 →"}</button></div>`;
+    bindQuit();
+    $("#ebody").onclick=e=>{
+      if(R.eDone) return;
+      const t=e.target.closest("[data-et]"), s=e.target.closest("[data-es]"); if(!t&&!s) return;
+      const box=(t||s).closest("[data-ei]"), i=+box.dataset.ei, o=R.eAns[i];
+      if(t){ const j=+t.dataset.et; if(o.includes(j)) return; o.push(j); } else { const j=+s.dataset.es; if(j>=o.length) return; o.splice(j,1); }
+      box.outerHTML=this.examBlock(i);
+    };
+    $("#eSubmit").onclick=()=>this.examSubmit();
+  },
+  examSubmit(){
+    const R=S.pr;
+    if(R.eDone) return this.exam(R.wrongIdx, false);   // 全對時按鈕已改成「看成績」
+    R.eDone=true;
+    const res=R.examIdx.map(i=>{ const w=R.set.words[i], g=R.eAns[i].map(j=>R.eOrder[i][j]).join(""); return {i, w, g, ok:g===w.w}; });
+    res.forEach(r=>{ const fb=document.querySelector(`[data-efb="${r.i}"]`);
+      fb.innerHTML=r.ok?`<span class="okm">✓</span>`:`<span class="badm">✗</span> 正確是 <b class="en">${esc(r.w.w)}</b>`; });
+    R.wrongIdx=res.filter(r=>!r.ok).map(r=>r.i);
+    window.scrollTo(0,0);
+    if(R.examFirst){
+      const tags={}; res.filter(r=>!r.ok).forEach(r=>{ r.blame=blamePatterns(r.w, r.g); r.blame.forEach(p=>bump(tags,p)); });
+      R.rec=savePractice(R, res.filter(r=>r.ok).length, res.length, res.filter(r=>!r.ok).map(r=>({q:r.w.w, given:r.g, answer:r.w.w, tag:r.blame[0]})), tags, 0);
+    }
+    const btn=$("#eSubmit");
+    if(R.wrongIdx.length){ btn.textContent=`再練錯的 ${R.wrongIdx.length} 個字 →`; }
+    else { btn.textContent="看成績 →"; btn.onclick=()=>{ const rec=R.rec; S.pr=null; viewPracResult(rec); }; }
+  }
+};
+
+// ---------- RW4 讀句填空 ----------
+// 第 0 關一句一句（三選一、可聽句子、老師可開中文）→ 第 1 關整篇引導 → 第 2 關考試模式（沒聲音、沒中文、要拼對）
+const RW4P = {
+  start(text, level){
+    S.pr={mid:"RW4", unit:text.id, level, text, ans:{}, firstWrong:{}, retried:{}, zh:false};
+    if(level===0){ S.pr.queue=text.items.map((_,i)=>i); return this.l0Next(); }
+    this.full();
+  },
+  sentOf(n){ return S.pr.text.sents.find(s=>s.s.includes("{"+n+"}")); },
+  sayBtn(s){ return `<button class="btn sm ghost" data-say="${esc(s.audio)}" aria-label="聽這一句">🔊</button>`; },
+  // ---- 第 0 關 ----
+  l0Next(){
+    const R=S.pr; if(!R.queue.length) return this.finish();
+    R.cur=R.queue.shift(); R.lock=false; R.fb=""; R.no=[];
+    const it=R.text.items[R.cur]; R.opts=shuffle(it.opts); R.isRetry=!!R.retried[it.n];
+    this.l0Render();
+  },
+  l0Render(){
+    const R=S.pr, T=R.text, it=T.items[R.cur], s=this.sentOf(it.n), left=R.queue.length;
+    const boxPic=w=>(T.box.find(b=>b.w===w)||{}).pic;
+    const html=esc(s.s).replace("{ex}", esc(T.example.answer)).replace(/\{\d+\}/, R.lock?`<span class="gap right">${esc(it.answer)}</span>`:`<span class="gap">　</span>`);
+    elView.innerHTML=`${prHead(R, `${R.isRetry?"再練一次":"第 "+it.n+" 句"}・還剩 ${left} 句`)}
+      <div class="card" id="pcard">
+        <div class="row" style="gap:14px;align-items:flex-start"><div class="pic" style="width:110px;height:110px;flex:none">${picHTML(T.pic)}</div>
+          <div style="flex:1;min-width:200px"><div class="sent0 en">${html}</div>
+          <div class="row" style="margin-top:6px"><button class="btn" data-say="${esc(s.audio)}">🔊 聽這一句</button>
+            ${zhAllowed()?`<button class="btn ghost sm" id="zhT">中文</button>`:""}</div>
+          <div class="zhgl" id="zhG" ${R.zh?"":"hidden"}>${esc(s.zh)}</div></div></div>
+        <div class="muted" style="margin-top:12px">空格要填哪一個？讀空格前後的字。</div>
+        <div class="choice3">${R.opts.map(w=>`<button class="${R.no.includes(w)?"no":""} ${R.lock&&w===it.answer?"yes":""}" data-c="${esc(w)}"><div class="pic">${picHTML(boxPic(w))}</div><span>${esc(w)}</span></button>`).join("")}</div>
+        <div class="fb" id="fb">${R.fb}</div></div>`;
+    bindQuit();
+    $("#pcard").onclick=e=>{
+      const say=e.target.closest("[data-say]"); if(say) return playClip(say.dataset.say, 1);
+      if(e.target.closest("#zhT")){ R.zh=!R.zh; $("#zhG").hidden=!R.zh; return; }
+      if(e.target.closest("#nextS")) return this.l0Next();
+      const c=e.target.closest("[data-c]"); if(!c || R.lock) return;
+      const w=c.dataset.c;
+      if(w===it.answer){ R.lock=true; R.fb=`<span class="okm">✓ 對了！</span>
+          <div style="margin-top:10px"><button class="btn pri" id="nextS">${R.queue.length?"下一句 →":"看成績 →"}</button></div>`; return this.l0Render(); }
+      if(R.no.includes(w)) return;
+      R.no.push(w);
+      if(R.firstWrong[it.n]==null) R.firstWrong[it.n]=w;
+      if(!R.retried[it.n]){ R.retried[it.n]=true; R.queue.push(R.cur); }
+      R.fb=`<span class="badm">不是 ${esc(w)}，再讀一次句子</span><div class="hintbox">💡 ${esc(it.hint)}</div>`;
+      this.l0Render(); const b=document.querySelector(`[data-c="${CSS.escape(w)}"]`); if(b) b.classList.add("shake");
+    };
+  },
+  // ---- 第 1、2 關：整篇短文 ----
+  full(){
+    const R=S.pr, T=R.text, guided=R.level===1;
+    R.active=null; R.checked=false;
+    let gi=0;
+    const lineHTML=(s,si)=>{
+      let body;
+      if(guided){
+        // 每個字包成 <span class="tk">，點空格時把空格前後的字標亮
+        body=s.s.split(/(\{ex\}|\{\d+\})/).map(seg=>{
+          if(seg==="{ex}") return `<span class="gap" style="color:#555;background:#eee">${esc(T.example.answer)}</span>`;
+          const m=/^\{(\d+)\}$/.exec(seg); if(m) return `<b>(${m[1]})</b> <button class="gap" data-gap="${m[1]}">${esc(R.ans[m[1]]||"")}</button>`;
+          return seg.split(/(\s+)/).map(x=>/\S/.test(x)?`<span class="tk" data-tk="${gi++}">${esc(x)}</span>`:x).join("");
+        }).join("");
+      } else {
+        body=esc(s.s).replace(/\{(ex|\d+)\}/g,(_,k)=>k==="ex"?`<span class="field fixed">${esc(T.example.answer)}</span>`:`<b>(${k})</b> ${fieldHTML(k, R.ans[k])}`);
+      }
+      return `<div class="sline4">${guided?this.sayBtn(s):""}<p class="en">${body}</p></div>${guided?`<div class="zhgl" data-zh ${R.zh?"":"hidden"}>${esc(s.zh)}</div>`:""}`;
+    };
+    elView.innerHTML=`${prHead(R, guided?"點空格看提示，再點框框裡的字":"跟考卷一樣：抄的時候要拼對")}
+      <div class="instr"><div class="zh">讀短文，從框框裡選字填進空格。</div><div class="en">Read this. Choose a word from the box. Write the correct word next to numbers 1–5.</div></div>
+      <div class="stickbox"><div class="wbox" id="wbox">${T.box.map(b=>`<button data-w="${esc(b.w)}" class="${b.w===T.example.answer?"exw used":""}"><div class="pic">${picHTML(b.pic)}</div><span>${esc(b.w)}</span></button>`).join("")}</div>
+      ${guided?`<div class="hintbox" id="hintp" style="margin-top:8px">先點一個空格（1）～（5）</div>`:""}</div>
+      <div class="card cloze" id="ctext"><div class="row" style="justify-content:space-between"><h2 class="en" style="margin:0">${esc(T.heading)}</h2>
+        ${guided&&zhAllowed()?`<button class="btn ghost sm" id="zhT">中文</button>`:""}</div>${T.sents.map(lineHTML).join("")}</div>
+      <div class="fb" id="fb"></div>
+      <div class="navbar"><span></span><button class="btn pri" id="check">${guided?"對答案 →":"交卷 →"}</button></div>`;
+    bindQuit();
+    this.markUsed();
+    $("#check").onclick=()=>this.check();
+    if(guided){
+      $("#ctext").onclick=e=>{
+        const say=e.target.closest("[data-say]"); if(say) return playClip(say.dataset.say, 1);
+        if(e.target.closest("#zhT")){ R.zh=!R.zh; elView.querySelectorAll("[data-zh]").forEach(x=>x.hidden=!R.zh); return; }
+        const g=e.target.closest("[data-gap]"); if(g) this.activate(+g.dataset.gap);
+      };
+      $("#wbox").onclick=e=>{ const b=e.target.closest("[data-w]"); if(b) this.put(b.dataset.w); };
+      this.activate(T.items.find(it=>!R.ans[it.n]) ? T.items.find(it=>!R.ans[it.n]).n : 1);
+    } else {
+      const put=(k,v)=>{ R.ans[k]=v; const f=elView.querySelector(`[data-field="${k}"]`); f.textContent=v; f.classList.remove("wrongg","right"); };
+      setupFields(elView.querySelector("#ctext"), {onActivate:lastFieldShowsCheck, value:k=>R.ans[k], onChange:(k,key)=>put(k, applyKey(R.ans[k], key))});
+      $("#wbox").onclick=e=>{ const b=e.target.closest("[data-w]"); if(!b||!KB.field) return;
+        if(b.dataset.w===T.example.answer) return toast(`${T.example.answer} 是範例用掉的字`);
+        put(KB.field, b.dataset.w);
+        const i=KB.order.indexOf(KB.field), nxt=KB.order.slice(i+1).find(k=>!R.ans[k]); if(nxt) activateField(nxt); };
+    }
+  },
+  markUsed(){
+    const R=S.pr, used=new Set(Object.values(R.ans));
+    if(R.level===1) elView.querySelectorAll("#wbox [data-w]").forEach(b=>b.classList.toggle("used", b.dataset.w===R.text.example.answer || used.has(b.dataset.w)));
+  },
+  activate(n){
+    const R=S.pr, it=R.text.items.find(x=>x.n===n); R.active=n;
+    elView.querySelectorAll("[data-gap]").forEach(g=>g.classList.toggle("active", +g.dataset.gap===n));
+    elView.querySelectorAll(".tk.hl").forEach(x=>x.classList.remove("hl"));
+    const gap=elView.querySelector(`[data-gap="${n}"]`), line=gap.closest("p");
+    const tks=[...line.querySelectorAll(".tk")];
+    const pos=tks.filter(t=>t.compareDocumentPosition(gap) & Node.DOCUMENT_POSITION_FOLLOWING);   // 空格前面的字
+    const before=pos.slice(-2), after=tks.slice(pos.length, pos.length+2);
+    // 句點之後就是另一句了，不標
+    const cut=arr=>{ const out=[]; for(const t of arr){ out.push(t); if(/[.!?]$/.test(t.textContent)) break; } return out; };
+    const bf=[]; for(let i=before.length-1;i>=0;i--){ if(/[.!?]$/.test(before[i].textContent)) break; bf.unshift(before[i]); }
+    [...bf, ...cut(after)].forEach(t=>t.classList.add("hl"));
+    $("#hintp").innerHTML=`<b>(${esc(n)})</b> 看黃色的字。💡 ${esc(it.hint)}`;
+  },
+  put(w){
+    const R=S.pr, T=R.text;
+    if(w===T.example.answer) return toast(`${w} 是範例用掉的字`);
+    if(R.active==null) return toast("先點一個空格");
+    const it=T.items.find(x=>x.n===R.active), ok=n=>R.checked && R.ans[n]===T.items.find(x=>x.n===+n).answer;
+    if(ok(it.n)) return toast("這格已經對了");
+    const at=Object.keys(R.ans).find(k=>R.ans[k]===w && +k!==R.active);
+    if(at && ok(at)) return toast(`${w} 已經放對在 (${at}) 了`);
+    if(R.ans[R.active]===w){ delete R.ans[R.active]; }
+    else { Object.keys(R.ans).forEach(k=>{ if(R.ans[k]===w) { delete R.ans[k]; const g=elView.querySelector(`[data-gap="${k}"]`); g.textContent=""; g.classList.remove("wrongg"); } }); R.ans[R.active]=w; }
+    const g=elView.querySelector(`[data-gap="${R.active}"]`); g.textContent=R.ans[R.active]||""; g.classList.remove("wrongg");
+    this.markUsed();
+    const nxt=T.items.find(x=>!R.ans[x.n]); if(R.ans[R.active] && nxt) this.activate(nxt.n);
+  },
+  check(){
+    const R=S.pr, T=R.text;
+    if(R.doneRec) { const rec=R.doneRec; S.pr=null; return viewPracResult(rec); }
+    const res=T.items.map(it=>({it, g:R.ans[it.n]||"", ok:norm(R.ans[it.n])===norm(it.answer)}));
+    res.forEach(r=>{ const el=elView.querySelector(R.level===1?`[data-gap="${r.it.n}"]`:`[data-field="${r.it.n}"]`);
+      el.classList.toggle("right", r.ok); el.classList.toggle("wrongg", !r.ok); });
+    if(!R.checked){   // 第一次對答案才算分
+      R.checked=true;
+      res.filter(r=>!r.ok).forEach(r=>{ R.firstWrong[r.it.n]=r.g; });
+      const tags={}; res.filter(r=>!r.ok).forEach(r=>bump(tags, r.it.cue));
+      R.rec=savePractice(R, res.filter(r=>r.ok).length, res.length, res.filter(r=>!r.ok).map(r=>({q:"("+r.it.n+")", given:r.g, answer:r.it.answer, tag:r.it.cue})), tags, 0);
+    }
+    const bad=res.filter(r=>!r.ok);
+    if(!bad.length){ R.doneRec=R.rec; hideKbd(); $("#fb").innerHTML=`<span class="okm">✓ 全部對了！</span>`; $("#check").textContent="看成績 →"; return; }
+    if(R.level===2){
+      hideKbd();
+      $("#fb").innerHTML=`<span class="badm">錯 ${bad.length} 格：</span>${bad.map(r=>`<div class="hintbox">(${esc(r.it.n)}) ${r.g?`寫了「<span class="en">${esc(r.g)}</span>」，`:""}正確是 <b class="en">${esc(r.it.answer)}</b>　💡 ${esc(r.it.hint)}</div>`).join("")}`;
+      R.doneRec=R.rec; $("#check").textContent="看成績 →"; return;
+    }
+    $("#fb").innerHTML=`<span class="badm">紅色的 ${bad.length} 格不對</span>：點紅色的空格看提示，換一個字，再按「再對一次」。`;
+    $("#check").textContent="再對一次 →";
+    this.activate(bad[0].it.n);
+  },
+  finish(){
+    const R=S.pr, T=R.text, bad=T.items.filter(it=>R.firstWrong[it.n]!=null), tags={};
+    bad.forEach(it=>bump(tags, it.cue));
+    const rec=savePractice(R, T.items.length-bad.length, T.items.length, bad.map(it=>({q:"("+it.n+")", given:R.firstWrong[it.n], answer:it.answer, tag:it.cue})), tags, 0);
+    S.pr=null; viewPracResult(rec);
+  }
+};
+
+// ---------- RW5 看圖回答 ----------
+// 問句類型：先選「這題要回答什麼」（他把 happy or sad 答成 no），再打一個字。答案去掉 a/an/the、拼字要全對。
+function checkOne(given, accept){
+  const g=stripArt(given), acc=accept.map(stripArt);
+  if(acc.includes(g)) return {ok:true};
+  return {ok:false, near:g.length>=2 && acc.some(a=>lev(g,a)===1), yn:/^(yes|no)$/.test(g)};
+}
+const RW5P = {
+  startDrill(g){
+    S.pr={mid:"RW5", unit:g.id, level:1, group:g, queue:g.items.map((_,i)=>i), firstWrong:{}, kindWrong:{}, retried:{}};
+    this.next();
+  },
+  next(){
+    const R=S.pr; hideKbd(); if(!R.queue.length) return this.finish();
+    R.cur=R.queue.shift(); R.step="kind"; R.ans=""; R.fb=""; R.no=[]; R.lock=false;
+    R.isRetry=!!R.retried[R.cur]; this.render();
+  },
+  render(){
+    const R=S.pr, it=R.group.items[R.cur], K=PR.RW5.kinds;
+    elView.innerHTML=`${prHead(R, `${R.isRetry?"再練一次":"第 "+it.n+" 題"}・還剩 ${R.queue.length} 題`)}
+      <div class="card" id="pcard">
+        <div class="row" style="gap:16px;align-items:center"><div class="pic bigpic" style="width:200px;height:${it.pic.scene?150:200}px">${picHTML(it.pic)}</div>
+          <div class="qtext en" style="font-size:26px;flex:1;min-width:200px"><b>${esc(it.q)}</b></div></div>
+        ${R.step==="kind"?`<div style="margin-top:12px;font-weight:600;color:var(--navy)">① 這題要回答什麼？</div>
+          <div class="kinds">${Object.keys(K).map(k=>`<button class="btn ${R.no.includes(k)?"no":""}" data-k="${esc(k)}">${esc(K[k].zh)}</button>`).join("")}</div>`
+        :`<div style="margin-top:12px;font-weight:600;color:var(--navy)">② 寫一個字回答 <span class="tag ok">${esc(K[it.kind].zh)}</span></div>
+          <div class="en" style="font-size:24px;margin:10px 0">${esc(it.pre||"")} ${fieldHTML("a", R.ans)}</div>
+          ${R.lock?"":`<button class="btn pri" id="ok5">確定</button>`}`}
+        <div class="fb" id="fb">${R.fb}</div></div>`;
+    bindQuit();
+    if(R.step==="answer" && !R.lock){ setupFields($("#pcard"), {space:true, digits:true, value:()=>R.ans, onChange:(k,key)=>{ R.ans=applyKey(R.ans,key); elView.querySelector('[data-field="a"]').textContent=R.ans; }}); keepAboveKbd($("#ok5")); }
+    $("#pcard").onclick=e=>{
+      if(e.target.closest("#next5")) return this.next();
+      if(e.target.closest("#ok5")) return this.answer();
+      const b=e.target.closest("[data-k]"); if(!b || R.step!=="kind") return;
+      const k=b.dataset.k;
+      if(k===it.kind){ R.step="answer"; R.fb=""; return this.render(); }
+      if(R.no.includes(k)) return;
+      R.no.push(k); if(R.kindWrong[R.cur]==null) R.kindWrong[R.cur]=K[k].zh;
+      if(!R.retried[R.cur]){ R.retried[R.cur]=true; R.queue.push(R.cur); }
+      R.fb=`<span class="badm">不是「${esc(K[k].zh)}」</span><div class="hintbox">💡 ${esc(K[it.kind].rule)}</div>`;
+      this.render(); const nb=elView.querySelector(`[data-k="${CSS.escape(k)}"]`); if(nb) nb.classList.add("shake");
+    };
+  },
+  answer(){
+    const R=S.pr, it=R.group.items[R.cur];
+    if(!R.ans.trim()) return toast("先寫答案");
+    const c=checkOne(R.ans, it.accept); R.lock=true;
+    if(c.ok) R.fb=`<span class="okm">✓ 答對了！</span>`;
+    else {
+      if(R.firstWrong[R.cur]==null) R.firstWrong[R.cur]=R.ans;
+      if(!R.retried[R.cur]){ R.retried[R.cur]=true; R.queue.push(R.cur); }
+      R.fb=c.near?`<span class="badm">差一點：拼字！</span> 正確是 <b class="en">${esc(it.accept[0])}</b>（要一個字母都不差）`
+        :(it.kind==="choice" && c.yn)?`<span class="badm">這題有 or</span>：要從兩個字裡選一個，不能寫 yes / no。答案是 <b class="en">${esc(it.accept[0])}</b>`
+        :`<span class="badm">不對</span>，答案是 <b class="en">${esc(it.accept[0])}</b>`;
+    }
+    R.fb+=`<div style="margin-top:10px"><button class="btn pri" id="next5">${R.queue.length?"下一題 →":"看成績 →"}</button></div>`;
+    hideKbd(); this.render();
+  },
+  finish(){
+    const R=S.pr, its=R.group.items, tags={}, wrong=[];
+    let ok=0;
+    its.forEach((it,i)=>{
+      const kw=R.kindWrong[i], aw=R.firstWrong[i];
+      if(kw==null && aw==null){ ok++; return; }
+      bump(tags, it.kind);
+      wrong.push({q:it.q, given:(kw!=null?`（先選成「${kw}」）`:"")+(aw!=null?aw:""), answer:it.accept[0], tag:it.kind});
+    });
+    const rec=savePractice(R, ok, its.length, wrong, tags, 0); S.pr=null; viewPracResult(rec);
+  },
+  // 圖片故事：跟考卷一樣（沿用模擬考的 story 畫面）
+  startStory(st){
+    S.pr={mid:"RW5", unit:st.id, level:2, story:st, ans:{}, checked:false};
+    const R=S.pr, part={panels:st.panels, example:st.example, items:st.items};
+    elView.innerHTML=`${prHead(R, "跟考卷一樣：每題寫一個字")}
+      <div class="instr"><div class="zh">看三張圖，每題寫一個英文字回答。</div><div class="en">Look at the pictures and read the questions. Write one-word answers.</div></div>
+      <h2 class="en">${esc(st.title)}</h2><div id="partBody">${RENDER.story.html(null, part, R.ans)}</div>
+      <div class="navbar"><span></span><button class="btn pri" id="check">交卷 →</button></div>`;
+    bindQuit();
+    st.items.forEach(it=>{ const f=elView.querySelector(`[data-field="${it.n}"]`); f.insertAdjacentHTML("afterend", `<div class="fbline" data-fb="${it.n}"></div>`); });
+    setupFields($("#partBody"), {onActivate:lastFieldShowsCheck, space:true, digits:true, value:k=>R.ans[k], onChange:(k,key)=>{ R.ans[k]=applyKey(R.ans[k], key); elView.querySelector(`[data-field="${k}"]`).textContent=R.ans[k]; }});
+    $("#check").onclick=()=>this.storyCheck();
+  },
+  storyCheck(){
+    const R=S.pr, st=R.story;
+    if(R.doneRec){ const rec=R.doneRec; S.pr=null; return viewPracResult(rec); }
+    const res=st.items.map(it=>({it, g:R.ans[it.n]||"", c:checkOne(R.ans[it.n]||"", it.accept)}));
+    res.forEach(r=>{ elView.querySelector(`[data-fb="${r.it.n}"]`).innerHTML = r.c.ok?`<span class="okm">✓</span>`
+      : r.c.near?`<span class="badm">差一點：拼字</span>（正確：<b class="en">${esc(r.it.accept[0])}</b>）`
+      : (r.it.kind==="choice"&&r.c.yn)?`<span class="badm">✗ 有 or 要二選一</span>（正確：<b class="en">${esc(r.it.accept[0])}</b>）`
+      : `<span class="badm">✗</span> 正確是 <b class="en">${esc(r.it.accept[0])}</b>`; });
+    const bad=res.filter(r=>!r.c.ok), tags={};
+    bad.forEach(r=>bump(tags, r.it.kind));
+    R.doneRec=savePractice(R, res.length-bad.length, res.length, bad.map(r=>({q:r.it.q, given:r.g, answer:r.it.accept[0], tag:r.it.kind})), tags, 0);
+    hideKbd(); $("#check").textContent="看成績 →";
+  }
+};
+
+// 學習紀錄頁的練習區：各模組最近幾次的正確率走勢＋弱點標籤（RW3 拼字規則、RW4 解題線索、RW5 問句類型）
+function practiceRecordsHTML(recs){
+  const pr=recs.filter(r=>r.mode==="practice" && PR[r.module]);
+  if(!pr.length) return `<h2>練習關卡</h2><div class="card muted">還沒有練習紀錄。</div>`;
+  return `<h2>練習關卡</h2>`+["RW3","RW4","RW5"].filter(m=>PR[m]).map(mid=>{
+    const rs=pr.filter(r=>r.module===mid); if(!rs.length) return "";
+    const ok=rs.reduce((a,r)=>a+r.ok,0), n=rs.reduce((a,r)=>a+r.n,0), pc=Math.round(ok/n*100);
+    const chrono=rs.slice(0,20).reverse();
+    const tags={}; rs.forEach(r=>Object.entries(r.tags||{}).forEach(([k,v])=>{ tags[k]=(tags[k]||0)+v; }));
+    const top=Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    let prog="";
+    if(mid==="RW4"){
+      prog=`<h3>各篇過到第幾關</h3><table class="ptable">${PR.RW4.texts.map(t=>{ const lv=PR.RW4.levels.map(l=>{ const b=bestOf(rs, "RW4", t.id, l.n); return `<td>${b?(b.passed?`<span class="tag ok">✓ ${esc(l.zh)}</span>`:`<span class="tag red">${esc(l.zh)} ${esc(b.ok)}/${esc(b.n)}</span>`):`<span class="muted">${esc(l.zh)} —</span>`}</td>`; }).join("");
+        return `<tr><td class="en">${esc(t.heading)}</td>${lv}</tr>`; }).join("")}</table>`;
+    }
+    return `<div class="card"><h3 style="margin-top:0">${esc(PR[mid].title)} <span class="muted">（${esc(mid)}）</span></h3>
+      <div class="row"><b>${pc}%</b><span class="muted">（第一次就對 ${esc(ok)}/${esc(n)}，${rs.length} 次）</span></div>
+      <div class="row" style="margin-top:8px;align-items:flex-end"><span class="muted">最近走勢（舊→新）</span><div class="trend">${chrono.map(r=>{ const p=Math.round(r.ok/r.n*100); return `<i class="${p<60?"bad":""}" style="height:${Math.max(3,p*0.4)}px" title="${esc(r.date)} ${esc(unitName(mid,r.unit))} ${esc(levelName(mid,r.level))} ${esc(r.ok)}/${esc(r.n)}"></i>`; }).join("")}</div></div>
+      ${top.length?`<h3>弱點標籤</h3><div>${top.map(([k,v])=>`<span class="tag red" style="font-size:15px;margin:3px">${esc(tagLabel(mid,k))} 錯 ${esc(v)} 次</span>`).join("")}</div>`:`<div class="muted" style="margin-top:6px">沒有錯的標籤</div>`}
+      ${prog}
+      <h3>最近 8 次</h3><table class="ptable">${rs.slice(0,8).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(unitName(mid,r.unit))}</td><td>${esc(levelName(mid,r.level))}</td>
+        <td style="width:30%"><div class="bar ${r.ok/r.n<0.6?"bad":""}"><i style="width:${esc(Math.round(r.ok/r.n*100))}%"></i></div></td><td><b>${esc(r.ok)}/${esc(r.n)}</b>${r.hints?` <span class="muted">🔊×${esc(r.hints)}</span>`:""}</td></tr>`).join("")}</table></div>`;
+  }).join("");
 }
 
 // ====== 設定 ======

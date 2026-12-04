@@ -39,7 +39,8 @@ IMAGES = {
     # ── 物品
     "book": 25191, "ice_cream": 34092, "kite": 2350, "camera": 2680,
     "chair": 3155, "table": 3129, "sofa": 2571, "door": 3244,
-    "tv": 25498, "dog": 7202, "bowl": 3257, "cake": 2502, "juice": 2624,
+    "tv": 25498, "dog": 7202, "bowl": 3257, "cake": 2579,   # 2502 像水果塔（學生 RW2、口說都答錯），2026-12-05 換成有蠟燭的生日蛋糕
+    "juice": 2624,
     "banana": 2530, "cat": 2406, "egg": 2427, "window": 2611,
     "fridge": 3272, "tree": 2256, "drawing": 32518,
     # ── 聽力 Part 3
@@ -55,6 +56,24 @@ IMAGES = {
     "hands": 9830, "tail": 5967, "zoo": 4773, "friends": 2255, "sea": 2925, "bread": 2494,
     # ── 口說小卡
     "shell": 34625, "hat": 2572,
+    "girl_draw": 11237,   # 坐在桌前畫畫的女孩（口說花園；原本 girl2＋drawing 看起來像拿著畫好的圖）
+    # ── 練習關卡 RW3 拼字（2026-12-05 逐張看過）
+    "sheep": 2489, "duck": 28479, "fish": 2520, "horse": 2294, "bird": 2490, "bee": 2239,
+    "chicken": 2404, "spider": 38275, "cow": 2609,   # lizard 的 ar 不是「阿」音，換成 cow（2026-12-05）
+    "zebra": 2324, "meat": 2316, "rice": 39387,
+    "grape": 34120, "chips": 8653, "milk": 2445, "sock": 8339, "shoe": 32923, "shirt": 2308,
+    "skirt": 2391, "dress": 2613, "nose": 2887, "face": 31915, "arm": 2669, "feet": 37227,
+    "mouth": 2663, "bath": 2272, "lamp": 4936, "phone": 2791, "desk": 36285, "ruler": 2815,
+    "paper": 2398, "pen": 10313, "ball": 3241, "train": 5094, "boat": 4920, "park": 2859,
+    "sand": 4565, "bike": 6935, "car": 6981, "ship": 6932, "plane": 2264, "truck": 3232,
+    # ── 練習關卡 RW4 框框小圖
+    "house": 6964, "water": 2248, "picture": 2360, "toy": 32568, "cupboard": 2258, "teacher": 2456,
+    "children": 6975, "board": 2526, "family": 2392, "carrot": 2619, "balloon": 8313, "box": 5935,
+    "games": 40016, "lemon": 3022, "photo": 7107, "birthday": 3087, "kitchen": 10753, "books": 6641,
+    "legs": 8666, "eyes": 2876, "ears": 2871, "playground": 33064, "garden": 30608,
+    # ── 練習關卡 RW5 看圖回答
+    "happy_boy": 32123, "sad_boy_face": 32298, "cat_walk": 7114, "book_closed": 2450,   # happy_boy 原 9907 光頭；32123 棕髮和 boy2 像（Ben 開心）、32298 棕髮哭臉疊在 boy2 頭上（Ben 難過）
+    "sad_girl": 11959, "grandfather": 23718, "read_girl": 28643,
 }
 
 

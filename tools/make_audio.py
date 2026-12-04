@@ -5,11 +5,15 @@
     python3 tools/make_audio.py           # 只做有變動的（每句台詞有快取，改一句只重念那一句）
     python3 tools/make_audio.py --force   # 全部重做（換人聲、改音高後用）
     python3 tools/make_audio.py --check   # 只檢查 items.js 讀不讀得懂，不產生音檔
+    python3 tools/make_audio.py --practice  # 只做練習關卡的音檔（單字、讀句填空的句子）
 
 產出（每個題組一個資料夾）：
     audio/<題組id>/<部分id>.mp3        整段：開場白＋範例＋5 題（App 會自動播兩次）
     audio/<題組id>/<部分id>_<段>.mp3   單段：ex、1、2…（老師「重播這題」用）
     audio/again.mp3                    "Now listen again."（兩次播放中間）
+    練習關卡（practice）：檔名直接寫在 items.js 的 "audio" 欄位
+    audio/words/<單字>.mp3             拼字練功的單字（優先沿用單字大冒險已檢查過的 Tom 音檔）
+    audio/practice/RW4/<短文>_<句>.mp3  讀句填空的句子（大人聲、慢速；空格唸成「嗶」一聲）
 
 角色與人聲（ROLES）：
     adult ＝大人，女聲
@@ -112,8 +116,91 @@ def seg_pieces(seg):
     return out
 
 
+# ── 練習關卡 ──────────────────────────────────────────────
+# 單字：單字大冒險（english-word-quest）已經有太一逐字聽過的 Tom 音檔，有就直接複製；
+# 沒有的用同一套做法現做：Tom、150 wpm、「單字. [[slnc 400]] Stop.」再切掉 Stop
+# （Tom 單獨唸一個字會用「話講到一半」的語調，放在句尾才會往下降）。
+# ⚠️ 不要做「單獨的音塊／字母音」：TTS 單獨唸 oa、sh 這種會唸錯（單字大冒險踩過），只做整個單字。
+SIBLING = os.path.join(APP, "..", "..", "english-word-quest", "audio")
+WORD_VOICE, WORD_RATE = "Tom (Enhanced)", "150"
+BEEP_HZ, BEEP_SEC = 880, 0.35
+
+
+def word_clip(word, dest):
+    sib = os.path.join(SIBLING, f"{word}.mp3")
+    if os.path.exists(sib):
+        shutil.copyfile(sib, dest)
+        return "沿用單字大冒險"
+    raw = dest + ".aiff"
+    run(["say", "-v", WORD_VOICE, "-r", WORD_RATE, "-o", raw, word + ". [[slnc 400]] Stop."])
+    p = subprocess.run(["ffmpeg", "-i", raw, "-af", "silencedetect=noise=-38dB:d=0.12", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"silence_start: ([\d.]+)", p.stderr)
+    args = ["ffmpeg", "-y", "-i", raw]
+    if m:
+        args += ["-t", str(float(m.group(1)) + 0.06)]
+    else:
+        print(f"  ⚠️  {word}：找不到停頓，整段留著（可能會聽到 Stop）")
+    run(args + ["-codec:a", "libmp3lame", "-b:a", "32k", "-ac", "1", dest])
+    os.remove(raw)
+    return "新做（Tom）"
+
+
+def beep():
+    wav = os.path.join(CACHE, f"beep_{BEEP_HZ}_{BEEP_SEC}.wav")
+    if not os.path.exists(wav):
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency={BEEP_HZ}:duration={BEEP_SEC}",
+             "-af", f"volume=0.35,afade=t=in:d=0.03,afade=t=out:st={BEEP_SEC-0.05}:d=0.05",
+             "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", wav])
+    return wav
+
+
+def sentence_pieces(text, example):
+    """讀句填空的一句：{ex} 換成範例答案照念，{1}…{5} 空格念成嗶一聲。"""
+    text = text.replace("{ex}", example)
+    out = []
+    for k, chunk in enumerate(re.split(r"\{\d+\}", text)):
+        if k:
+            out += [silence(0.2), beep(), silence(0.2)]
+        chunk = chunk.strip()
+        if chunk and re.search(r"[A-Za-z]", chunk):
+            out.append(clip(NARRATOR, chunk))
+    return out
+
+
+def make_practice(data):
+    pr = data.get("practice") or {}
+    done = []
+    for s in (pr.get("RW3") or {}).get("sets", []):
+        for w in s["words"]:
+            dest = os.path.join(APP, w["audio"])
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            if os.path.exists(dest) and "--force" not in sys.argv:
+                continue
+            done.append((w["audio"], word_clip(w["w"], dest)))
+    for t in (pr.get("RW4") or {}).get("texts", []):
+        for sent in t["sents"]:
+            dest = os.path.join(APP, sent["audio"])
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            pcs = sentence_pieces(sent["s"], t["example"]["answer"])
+            key = hashlib.sha1(json.dumps([ROLES[NARRATOR], BEEP_HZ, sent["s"], t["example"]["answer"]]).encode()).hexdigest()[:12]
+            stamp = os.path.join(CACHE, sent["audio"].replace("/", "_") + ".key")
+            if os.path.exists(dest) and os.path.exists(stamp) and open(stamp).read() == key and "--force" not in sys.argv:
+                continue
+            write_mp3(pcs + [silence(0.3)], dest)
+            open(stamp, "w").write(key)
+            done.append((sent["audio"], f"{duration(dest):.1f} 秒"))
+    print(f"練習關卡音檔：新做／更新 {len(done)} 個")
+    for a, how in done:
+        print(f"  {a:<40} {how}")
+
+
 def main():
     data = load_data()
+    if "--practice" in sys.argv:
+        os.makedirs(CACHE, exist_ok=True)
+        make_practice(data)
+        return
     if "--check" in sys.argv:
         for s in data["sets"]:
             parts = [p["id"] for p in s["parts"]]
@@ -149,6 +236,7 @@ def main():
     print("\n各檔長度：")
     for name, d in report:
         print(f"  {name:<22} {d:6.1f} 秒")
+    make_practice(data)
 
 
 if __name__ == "__main__":

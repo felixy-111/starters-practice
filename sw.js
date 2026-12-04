@@ -1,7 +1,7 @@
 // Starters 考前練習 ── Service Worker（離線可用＋自動更新）
 // ⚠️ 改了 index.html、data/items.js、sw.js 或任何音檔／圖片，都要把 CACHE 的版號往上加，
 //    不然已經裝過的 iPad 會一直用舊檔案。
-const CACHE = "csq-v5";   // v5：聽力放慢到約 150 wpm、讀寫 P2 大圖固定；v4：備份還原加格式檢查、紀錄畫面全部跳脫；v3：媒體檔改成一個一個預存（單檔失敗不會害全部沒存到）
+const CACHE = "csq-v6";   // v6：練習關卡 RW3 拼字／RW4 讀句填空／RW5 看圖回答、換生日蛋糕和畫畫女孩圖；v5：聽力放慢到約 150 wpm、讀寫 P2 大圖固定；v4：備份還原加格式檢查、紀錄畫面全部跳脫；v3：媒體檔改成一個一個預存（單檔失敗不會害全部沒存到）
 const CORE = ["./", "index.html", "data/items.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 // 從題目資料算出要預先快取的圖片和音檔，加題組時不用手動維護清單。
@@ -14,6 +14,7 @@ function mediaList(data) {
     if (Array.isArray(o)) return o.forEach(walk);
     if (o && typeof o === "object") {
       if (typeof o.img === "string") out.add(`img/${o.img}.png`);
+      if (typeof o.audio === "string") out.add(o.audio);   // 練習關卡：單字、句子音檔直接寫路徑
       Object.values(o).forEach(walk);
     }
   };
@@ -25,6 +26,7 @@ function mediaList(data) {
       p.audio.segs.forEach(sg => out.add(`audio/${set.id}/${p.id}_${sg.id}.mp3`));
     });
   });
+  walk(data && data.practice);
   return [...out];
 }
 const MEDIA = mediaList(self.STARTERS_DATA);
