@@ -62,6 +62,7 @@ textarea.t{max-width:100%;min-height:80px}
 .tag.ex{background:#e9e9e9;color:#555}
 .tag.red{background:#fbe3e0;color:var(--red)}
 .tag.ok{background:#e1f3e8;color:var(--ok)}
+.tag.yel{background:#FFF3C4;color:#8a6100}
 .foot{margin-top:28px;font-size:13px;color:var(--muted)}
 .foot a{color:var(--mid)}
 /* scenes */
@@ -268,7 +269,7 @@ body.printing #top,body.printing #kbd{display:none}
 <script src="data/items.js"></script>
 <script>
 "use strict";
-const APP_VER = "1.3.0";
+const APP_VER = "1.4.0";
 const DATA = window.STARTERS_DATA || {sets:[], colours:{}, modules:[]};
 const REC_KEY = "csq_records_v1", SET_KEY = "csq_settings_v1", PROG_KEY = "csq_progress_v1";
 const $ = s => document.querySelector(s);
@@ -1123,12 +1124,180 @@ function viewResult(rec, fresh){
   elView.innerHTML=`<h1>${fresh?"做完了！":""}成績 — ${esc(set.title)}</h1>
     <div class="muted">${esc(rec.student||"")}・${esc(rec.date)}・${rec.mode==="paper"?"紙本":"App 作答"}</div>
     <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${paperCard("L")}${paperCard("RW")}${paperCard("S")}</div>
+    ${studentSummaryHTML(set, rec)}
     <h2>各部分</h2><div class="card"><table class="ptable"><tr><th>部分</th><th>答對比例</th><th>分數</th><th></th></tr>${partRows}</table>
       <div class="muted" style="margin-top:6px">錯 2 題以上的部分標成紅色＝<b>優先練習</b>。</div></div>
     ${wrongs?`<h2>錯的題目</h2><div class="card">${wrongs}</div>`:(rec.mode==="paper"?"":`<h2>錯的題目</h2><div class="card">全部答對！</div>`)}
     ${spHTML}
-    <div class="row" style="margin-top:16px"><button class="btn ghost" id="home">回首頁</button><button class="btn pri" id="recs">看全部紀錄</button></div>`;
+    ${S.teacher?teacherReportHTML(set, rec):""}
+    <div class="row" style="margin-top:16px"><button class="btn ghost" id="home">回首頁</button><button class="btn pri" id="recs">看全部紀錄</button>${S.teacher||!ADV?"":`<button class="btn ghost" id="trep">老師報告<small>需要密碼</small></button>`}</div>`;
   $("#home").onclick=viewHome; $("#recs").onclick=()=>viewRecords();
+  const tr=$("#trep"); if(tr) tr.onclick=needTeacher(()=>viewResult(rec, false));
+  bindTeacherReport();
+}
+
+// ====== 分數 → 建議（規則在 items.js 的 advice，依 04_分數區間建議_文字稿.md） ======
+const ADV = DATA.advice || null;
+// 每個 Part 的答對比例：聽讀用題數，口說用分數
+function partStats(set, rec){
+  const out=[];
+  set.parts.forEach(p=>{
+    if(p.type==="speaking"){
+      const sp=rec.speaking; if(!sp || !sp.sections) return;
+      p.sections.forEach(s=>{
+        if(sp.items){   // 只算有按分數的題，沒評的不當 0 分
+          const ls=s.lines.filter(l=>l.scored!==false && l.n && typeof sp.items[l.n]==="number");
+          if(ls.length) out.push({id:s.id, title:s.title, ok:ls.reduce((a,l)=>a+sp.items[l.n],0), n:ls.length*2, sp:true});
+        } else { const x=sp.sections[s.id]; if(x && x.max>0) out.push({id:s.id, title:s.title, ok:x.score, n:x.max, sp:true}); }
+      });
+    } else { const r=rec.parts[p.id]; if(r && r.n>0) out.push({id:p.id, title:p.title, ok:r.ok, n:r.n, sp:false}); }
+  });
+  return out;
+}
+function spUnscored(set, rec){
+  const sp=rec.speaking, p=set.parts.find(x=>x.type==="speaking");
+  if(!sp || !sp.items || !p) return false;
+  return p.sections.some(s=>s.lines.some(l=>l.scored!==false && l.n && typeof sp.items[l.n]!=="number"));
+}
+function partColour(st){
+  const c=ADV.partColour;
+  if(st.sp){ const pct=st.ok/st.n*100; return pct<c.spRed?"red":pct<c.spGreen?"yellow":"green"; }
+  const ok=Math.round(st.ok/st.n*5);   // 換成「5 題答對幾題」
+  return ok<=c.redMax?"red":ok<=c.yellowMax?"yellow":"green";
+}
+const COL_ZH={red:"重建", yellow:"重點練", green:"維持", blue:"穩定"};
+function colTag(c, txt){ const cls={red:"red",green:"ok",yellow:"yel",blue:""}[c]; return `<span class="tag ${cls}">${esc(txt)}</span>`; }
+function partShort(id){ return (ADV.parts[id]||{}).short || id; }
+// 三卷盾牌與總分；沒考口說時用聽力＋讀寫推估
+function bandOf(set, rec){
+  const tot=paperTotals(set, rec), sh={};
+  ["L","RW","S"].forEach(pp=>{ sh[pp]=tot[pp].complete?shieldsFor(set,pp,tot[pp].score):null; });
+  if(sh.S!=null && spUnscored(set, rec)) sh.S=null;   // 口說有題目沒評分：不估口說盾牌，改用推估
+  if(sh.L==null || sh.RW==null) return null;
+  const est=sh.S==null;
+  const total=est?Math.round((sh.L+sh.RW)*1.5):sh.L+sh.RW+sh.S;
+  const anyRed=partStats(set, rec).some(s=>partColour(s)==="red");
+  const band=ADV.bands.find(b=>total>=b.min && !(b.noRed && anyRed));
+  return {sh, total, est, band, capped: band!==ADV.bands.find(b=>total>=b.min)};
+}
+// 錯題 → 能力標籤（寫字題另外判斷是拼錯還是不認識）
+const WRITE_TYPES=["letters","cloze","story"];
+function tagMisses(set, rec){
+  const cnt={}, ex={};
+  const add=(t, why)=>{ cnt[t]=(cnt[t]||0)+1; (ex[t]=ex[t]||[]).push(why); };
+  set.parts.forEach(p=>{
+    if(p.type==="speaking"){
+      const sp=rec.speaking; if(!sp || !sp.items) return;
+      p.sections.forEach(s=>s.lines.forEach(l=>{ const v=sp.items[l.n]; if(l.n && typeof v==="number" && v<2) (l.tags||[]).forEach(t=>add(t, `口說 ${l.say}`)); }));
+      return;
+    }
+    const r=rec.parts[p.id]; if(!r) return;
+    (r.wrong||[]).forEach(w=>{
+      const it=p.items.find(x=>x.n===w.n); if(!it) return;
+      const where=`${p.title} 第 ${w.n} 題`;
+      const tags=new Set(it.tags||[]);
+      const g=norm(w.given==="（沒作答）"?"":w.given);
+      if(WRITE_TYPES.includes(p.type) && g){   // 紙本沒有孩子寫的字，不分拼字／單字量
+        const near=String(w.answer).split(" / ").map(norm).some(a=>lev(g,a)<=(a.length<=4?1:2));
+        tags.add(p.type==="letters" || near ? "spell" : "vocab");
+      } else if(WRITE_TYPES.includes(p.type) && rec.mode!=="paper") tags.add("vocab");   // App 作答但空白
+      else if(p.type==="letters") tags.add("spell");   // 紙本 Part 3：字母都給了，錯就是順序
+      tags.forEach(t=>add(t, g?`${where}（${w.given} → ${w.answer}）`:`${where}（正確：${w.answer}）`));
+    });
+  });
+  return {cnt, ex};
+}
+function prevRecord(rec){
+  const key=r=>[String(r.date), r.ts];
+  const before=r=>{ const a=key(r), b=key(rec); return a[0]<b[0] || (a[0]===b[0] && a[1]<b[1]); };
+  return loadRecords().filter(r=>r.mode!=="practice" && r.id!==rec.id && (r.student||"")===(rec.student||"") && before(r) && getSet(r.setId))
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)) || b.ts-a.ts)[0] || null;
+}
+function parentMsg(B, stats){
+  const order={red:0, yellow:1};
+  const weak=stats.map(s=>({s, c:partColour(s)})).filter(x=>x.c!=="green")
+    .sort((a,b)=>order[a.c]-order[b.c] || a.s.ok/a.s.n-b.s.ok/b.s.n).slice(0,3).map(x=>`「${partShort(x.s.id)}」`);
+  return B.band.parent.replace("{weak}", weak.length?`有${weak.join("、")}`:"有幾個小地方");
+}
+// 學生看的：鼓勵＋最厲害／要加油的題型
+function studentSummaryHTML(set, rec){
+  if(!ADV) return "";
+  const stats=partStats(set, rec); if(stats.length<2) return "";
+  const r=s=>s.ok/s.n;
+  const best=stats.reduce((a,b)=>r(b)>r(a)?b:a), worst=stats.reduce((a,b)=>r(b)<r(a)?b:a);
+  if(r(best)===r(worst)) return "";
+  return `<div class="card" style="border-left:6px solid var(--mid)"><div style="font-size:19px;font-weight:700;color:var(--navy)">做完了，很棒！</div>
+    <div style="margin-top:6px">你最厲害的題型：<b>${esc(partShort(best.id))}</b>（${esc(best.title)}）</div>
+    <div>下次要加油的題型：<b>${esc(partShort(worst.id))}</b>（${esc(worst.title)}）</div></div>`;
+}
+// 老師報告：三層建議＋用書＋家長訊息＋跟上次比
+function teacherReportHTML(set, rec){
+  if(!ADV) return "";
+  const B=bandOf(set, rec), stats=partStats(set, rec), prev=prevRecord(rec);
+  const prevStats={}; if(prev) partStats(getSet(prev.setId), prev).forEach(s=>prevStats[s.id]=s);
+  let h=`<h2>老師報告 <span class="tag">只有老師模式看得到</span></h2>`;
+  // 第一層
+  if(B){
+    const b=B.band, P=ADV.paperRules, zh={L:"聽力",RW:"讀寫",S:"口說"}, rules=[];
+    const have=["L","RW","S"].filter(pp=>B.sh[pp]!=null);
+    if(have.length===3) have.forEach(pp=>{ const others=have.filter(x=>x!==pp); if(others.every(o=>B.sh[o]-B.sh[pp]>=2)) rules.push(P.gap.replace(/\{paper\}/g, zh[pp])); });
+    if(B.sh.S!=null && B.sh.S<=2) rules.push(P.spLow.replace("{n}", B.sh.S));
+    if(B.sh.L-B.sh.RW>=2) rules.push(P.rwLow);
+    if(B.sh.RW-B.sh.L>=2) rules.push(P.lLow);
+    h+=`<div class="card"><h3 style="margin-top:0">第一層：整體 ${colTag(b.colour, b.label)}</h3>
+      <p>估算總盾牌 <b>${esc(B.total)} / 15</b>（聽力 ${esc(B.sh.L)}、讀寫 ${esc(B.sh.RW)}、口說 ${B.sh.S==null?(rec.speaking?"沒評完":"沒考"):esc(B.sh.S)}）${B.capped?`<br><span class="muted">總盾牌夠「超前」，但有紅色的 Part，所以先判「${esc(B.band.label)}」。</span>`:""}${B.est?`<br><span class="muted">${rec.speaking?"口說有題目沒評分":"沒考口說"}，總盾牌用聽力＋讀寫推估（×1.5），只當參考。</span>`:""}</p>
+      <table class="ptable"><tr><th style="width:5em">判讀</th><td>${esc(b.read)}</td></tr><tr><th>策略</th><td>${esc(b.strategy)}</td></tr>
+      <tr><th>用書</th><td>${esc(b.books)}</td></tr><tr><th>8 週節奏</th><td>${esc(b.pace)}</td></tr></table>
+      ${rules.length?`<h3>單卷提醒</h3><ul>${rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
+  } else {
+    h+=`<div class="card"><h3 style="margin-top:0">第一層：整體</h3><div class="muted">聽力或讀寫還有部分沒輸入，先不估整體等級。</div></div>`;
+  }
+  // 第二層
+  const rows=stats.map(s=>{
+    const c=partColour(s), a=(ADV.parts[s.id]||{})[c]||"", p=prevStats[s.id];
+    let trend="";
+    if(p){ const d=s.ok/s.n-p.ok/p.n, pc=partColour(p);
+      trend=d>0.001?`<span style="color:var(--ok);font-weight:700">↑</span>`:d<-0.001?`<span class="flag">↓</span>`:`<span class="muted">＝</span>`;
+      if(pc!==c) trend+=` <span class="muted">${esc(COL_ZH[pc])}→${esc(COL_ZH[c])}</span>`; }
+    return `<tr><td style="width:38%"><b>${esc(partShort(s.id))}</b><br><span class="muted">${esc(s.title)}</span><br><b>${esc(s.ok)} / ${esc(s.n)}</b> ${colTag(c, COL_ZH[c])} ${trend}</td><td>${esc(a)}</td></tr>`;
+  }).join("");
+  const sp=rec.speaking, obs=[];
+  if(sp && sp.obs){ if(sp.obs.silence>=2) obs.push(ADV.obs.silence.replace("{n}", sp.obs.silence)); if(sp.obs.quiet) obs.push(ADV.obs.quiet); }
+  h+=`<div class="card"><h3 style="margin-top:0">第二層：每個 Part</h3>
+    ${prev?`<div class="muted" style="margin-bottom:6px">箭頭是跟上一次（${esc(prev.date)}）比。</div>`:""}
+    <table class="ptable"><tr><th>部分・分數</th><th>怎麼練</th></tr>${rows}</table>
+    ${obs.length?`<h3>口說觀察</h3><ul>${obs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
+  // 第三層
+  const T=tagMisses(set, rec);
+  const roots=Object.keys(T.cnt).filter(t=>T.cnt[t]>=ADV.tagMin && ADV.tags[t]).sort((a,b)=>T.cnt[b]-T.cnt[a]);
+  const minor=Object.keys(T.cnt).filter(t=>T.cnt[t]<ADV.tagMin && ADV.tags[t]);
+  const noDetail=set.parts.filter(p=>p.type!=="speaking" && rec.parts[p.id] && rec.parts[p.id].ok<rec.parts[p.id].n && !(rec.parts[p.id].wrong||[]).length);
+  h+=`<div class="card"><h3 style="margin-top:0">第三層：錯題病根</h3>
+    ${roots.length?roots.map(t=>{ const g=ADV.tags[t]; return `<div style="margin:10px 0"><b>${esc(g.zh)}</b> <span class="tag red">錯 ${esc(T.cnt[t])} 題</span> <span class="muted">${esc(g.means)}</span>
+      <div>→ ${esc(g.practice)}</div><details><summary class="muted">是哪幾題</summary><ul>${T.ex[t].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>`; }).join("")
+      :`<div class="muted">${noDetail.length?"錯題資料不夠，還找不出病根。":`沒有同一種能力錯 ${esc(ADV.tagMin)} 題以上的。`}</div>`}
+    ${noDetail.length?`<div class="flag" style="margin-top:8px">${noDetail.map(p=>esc(p.title)).join("、")} 有錯但沒點是哪幾題（紙本輸入），這幾部分無法分析病根。</div>`:""}
+    ${minor.length?`<div class="muted" style="margin-top:8px">只錯 1 題的能力：${minor.map(t=>esc(ADV.tags[t].zh)).join("、")}</div>`:""}
+    <div class="muted" style="margin-top:8px">寫字題的錯：跟正確答案只差一點（短字差 1 個字母、長字差 2 個）算「拼字」，差很多或沒寫算「單字量」；讀寫 Part 3 有寫都算「拼字」；紙本輸入沒有孩子寫的字，不分這兩種。</div></div>`;
+  // 用書
+  h+=`<div class="card"><h3 style="margin-top:0">用書</h3><table class="ptable"><tr><th>書</th><th>什麼時候用</th><th></th></tr>
+    ${ADV.books.map(k=>`<tr><td>${esc(k.name)}</td><td>${esc(k.use)}</td><td>${k.have?`<span class="tag ok">手邊有</span>`:""}</td></tr>`).join("")}</table>
+    <div class="muted" style="margin-top:6px">2018 年以前的舊版 Starters 1–10 不要用，題型不同。</div></div>`;
+  // 家長訊息
+  if(B){
+    h+=`<div class="card"><h3 style="margin-top:0">給家長的訊息 <span class="muted" style="font-weight:400">（不提盾牌數字，可以先改字再複製）</span></h3>
+      <textarea id="pmsg" rows="5" style="width:100%;font-size:16px;box-sizing:border-box">${esc(parentMsg(B, stats))}</textarea>
+      <div class="row"><button class="btn pri" id="copyMsg">複製，貼到 LINE</button></div></div>`;
+  }
+  return h;
+}
+function bindTeacherReport(){
+  const b=$("#copyMsg"); if(!b) return;
+  b.onclick=()=>{
+    const ta=$("#pmsg"), txt=ta.value;
+    const fallback=()=>{ ta.focus(); ta.select(); try{ document.execCommand("copy"); toast("已複製"); }catch(e){ toast("請長按文字自己複製"); } };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>toast("已複製"), fallback); else fallback();
+  };
 }
 
 // ====== 學習紀錄 ======

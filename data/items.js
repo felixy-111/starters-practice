@@ -237,31 +237,51 @@ window.STARTERS_DATA = {
        "n": 1,
        "name": "Lucy",
        "answer": "pBike",
-       "zh": "騎車女孩"
+       "zh": "騎車女孩",
+       "tags": [
+        "name",
+        "action"
+       ]
       },
       {
        "n": 2,
        "name": "Ben",
        "answer": "pBook",
-       "zh": "看書男人"
+       "zh": "看書男人",
+       "tags": [
+        "name",
+        "action"
+       ]
       },
       {
        "n": 3,
        "name": "Sue",
        "answer": "pDog",
-       "zh": "牽狗女人"
+       "zh": "牽狗女人",
+       "tags": [
+        "name",
+        "action"
+       ]
       },
       {
        "n": 4,
        "name": "Matt",
        "answer": "pIce",
-       "zh": "吃冰男孩"
+       "zh": "吃冰男孩",
+       "tags": [
+        "name",
+        "action"
+       ]
       },
       {
        "n": 5,
        "name": "Anna",
        "answer": "pKite",
-       "zh": "放風箏女孩"
+       "zh": "放風箏女孩",
+       "tags": [
+        "name",
+        "action"
+       ]
       }
      ],
      "audio": {
@@ -372,6 +392,10 @@ window.STARTERS_DATA = {
        "kind": "name",
        "accept": [
         "Sam"
+       ],
+       "tags": [
+        "name",
+        "letter"
        ]
       },
       {
@@ -381,6 +405,9 @@ window.STARTERS_DATA = {
        "accept": [
         "12",
         "twelve"
+       ],
+       "tags": [
+        "number"
        ]
       },
       {
@@ -389,6 +416,10 @@ window.STARTERS_DATA = {
        "kind": "name",
        "accept": [
         "Grace"
+       ],
+       "tags": [
+        "name",
+        "letter"
        ]
       },
       {
@@ -398,6 +429,9 @@ window.STARTERS_DATA = {
        "accept": [
         "15",
         "fifteen"
+       ],
+       "tags": [
+        "number"
        ]
       },
       {
@@ -407,6 +441,9 @@ window.STARTERS_DATA = {
        "accept": [
         "7",
         "seven"
+       ],
+       "tags": [
+        "number"
        ]
       }
      ],
@@ -642,6 +679,10 @@ window.STARTERS_DATA = {
         "床上",
         "椅子下",
         "箱子裡"
+       ],
+       "tags": [
+        "prep",
+        "trap"
        ]
       },
       {
@@ -663,6 +704,10 @@ window.STARTERS_DATA = {
         "機器人",
         "娃娃",
         "風箏"
+       ],
+       "tags": [
+        "vocab",
+        "trap"
        ]
       },
       {
@@ -684,6 +729,10 @@ window.STARTERS_DATA = {
         "唱歌",
         "畫畫",
         "看電視"
+       ],
+       "tags": [
+        "action",
+        "trap"
        ]
       },
       {
@@ -741,6 +790,10 @@ window.STARTERS_DATA = {
         "大紅包",
         "小藍包",
         "小紅包"
+       ],
+       "tags": [
+        "colour",
+        "trap"
        ]
       },
       {
@@ -762,6 +815,10 @@ window.STARTERS_DATA = {
         "游泳",
         "騎腳踏車",
         "彈吉他"
+       ],
+       "tags": [
+        "action",
+        "trap"
        ]
       }
      ],
@@ -995,31 +1052,51 @@ window.STARTERS_DATA = {
        "n": 1,
        "ball": "b2",
        "answer": "red",
-       "zh": "桌上"
+       "zh": "桌上",
+       "tags": [
+        "colour",
+        "prep"
+       ]
       },
       {
        "n": 2,
        "ball": "b3",
        "answer": "green",
-       "zh": "箱子裡"
+       "zh": "箱子裡",
+       "tags": [
+        "colour",
+        "prep"
+       ]
       },
       {
        "n": 3,
        "ball": "b4",
        "answer": "yellow",
-       "zh": "沙發後面"
+       "zh": "沙發後面",
+       "tags": [
+        "colour",
+        "prep"
+       ]
       },
       {
        "n": 4,
        "ball": "b7",
        "answer": "orange",
-       "zh": "狗嘴裡"
+       "zh": "狗嘴裡",
+       "tags": [
+        "colour",
+        "prep"
+       ]
       },
       {
        "n": 5,
        "ball": "b5",
        "answer": "pink",
-       "zh": "門旁邊"
+       "zh": "門旁邊",
+       "tags": [
+        "colour",
+        "prep"
+       ]
       }
      ],
      "spare": [
@@ -1154,7 +1231,10 @@ window.STARTERS_DATA = {
         "img": "giraffe"
        },
        "text": "This is a giraffe.",
-       "answer": true
+       "answer": true,
+       "tags": [
+        "vocab"
+       ]
       },
       {
        "n": 2,
@@ -1185,7 +1265,10 @@ window.STARTERS_DATA = {
         }
        },
        "text": "These are apples.",
-       "answer": false
+       "answer": false,
+       "tags": [
+        "plural"
+       ]
       },
       {
        "n": 3,
@@ -1193,7 +1276,10 @@ window.STARTERS_DATA = {
         "img": "clock"
        },
        "text": "This is a clock.",
-       "answer": true
+       "answer": true,
+       "tags": [
+        "vocab"
+       ]
       },
       {
        "n": 4,
@@ -1201,7 +1287,10 @@ window.STARTERS_DATA = {
         "img": "trousers"
        },
        "text": "This is a skirt.",
-       "answer": false
+       "answer": false,
+       "tags": [
+        "vocab"
+       ]
       },
       {
        "n": 5,
@@ -1226,7 +1315,10 @@ window.STARTERS_DATA = {
         }
        },
        "text": "These are pencils.",
-       "answer": true
+       "answer": true,
+       "tags": [
+        "plural"
+       ]
       }
      ],
      "zhPrint": "看圖讀句子：對的打 ✓，錯的打 ✗。"
@@ -1374,27 +1466,43 @@ window.STARTERS_DATA = {
       {
        "n": 1,
        "text": "The woman is making a cake.",
-       "answer": "yes"
+       "answer": "yes",
+       "tags": [
+        "action"
+       ]
       },
       {
        "n": 2,
        "text": "The man is drinking milk.",
-       "answer": "no"
+       "answer": "no",
+       "tags": [
+        "action"
+       ]
       },
       {
        "n": 3,
        "text": "There are two cats next to the window.",
-       "answer": "yes"
+       "answer": "yes",
+       "tags": [
+        "number",
+        "prep"
+       ]
       },
       {
        "n": 4,
        "text": "The dog is sleeping.",
-       "answer": "yes"
+       "answer": "yes",
+       "tags": [
+        "action"
+       ]
       },
       {
        "n": 5,
        "text": "The girl is standing.",
-       "answer": "no"
+       "answer": "no",
+       "tags": [
+        "action"
+       ]
       }
      ],
      "zhPrint": "看大圖讀句子：對的寫 yes，錯的寫 no。"
@@ -1429,7 +1537,8 @@ window.STARTERS_DATA = {
         "g",
         "a"
        ],
-       "answer": "goat"
+       "answer": "goat",
+       "tags": []
       },
       {
        "n": 2,
@@ -1443,7 +1552,8 @@ window.STARTERS_DATA = {
         "a",
         "n"
        ],
-       "answer": "snake"
+       "answer": "snake",
+       "tags": []
       },
       {
        "n": 3,
@@ -1456,7 +1566,8 @@ window.STARTERS_DATA = {
         "o",
         "f"
        ],
-       "answer": "frog"
+       "answer": "frog",
+       "tags": []
       },
       {
        "n": 4,
@@ -1470,7 +1581,8 @@ window.STARTERS_DATA = {
         "r",
         "t"
        ],
-       "answer": "tiger"
+       "answer": "tiger",
+       "tags": []
       },
       {
        "n": 5,
@@ -1484,7 +1596,8 @@ window.STARTERS_DATA = {
         "h",
         "p"
        ],
-       "answer": "hippo"
+       "answer": "hippo",
+       "tags": []
       }
      ],
      "zhPrint": "看圖，用給的字母拼出單字，寫在線上。"
@@ -1584,23 +1697,34 @@ window.STARTERS_DATA = {
      "items": [
       {
        "n": 1,
-       "answer": "hands"
+       "answer": "hands",
+       "tags": [
+        "plural"
+       ]
       },
       {
        "n": 2,
-       "answer": "tail"
+       "answer": "tail",
+       "tags": []
       },
       {
        "n": 3,
-       "answer": "bananas"
+       "answer": "bananas",
+       "tags": [
+        "plural"
+       ]
       },
       {
        "n": 4,
-       "answer": "zoo"
+       "answer": "zoo",
+       "tags": []
       },
       {
        "n": 5,
-       "answer": "friends"
+       "answer": "friends",
+       "tags": [
+        "plural"
+       ]
       }
      ],
      "zhPrint": "讀短文，從框框裡選字抄到空格上（要拼對）。"
@@ -1707,6 +1831,9 @@ window.STARTERS_DATA = {
        "pre": "a",
        "accept": [
         "ball"
+       ],
+       "tags": [
+        "wh"
        ]
       },
       {
@@ -1716,6 +1843,10 @@ window.STARTERS_DATA = {
        "pre": "",
        "accept": [
         "red"
+       ],
+       "tags": [
+        "wh",
+        "colour"
        ]
       },
       {
@@ -1725,6 +1856,9 @@ window.STARTERS_DATA = {
        "pre": "a",
        "accept": [
         "dog"
+       ],
+       "tags": [
+        "wh"
        ]
       },
       {
@@ -1735,6 +1869,10 @@ window.STARTERS_DATA = {
        "accept": [
         "feet",
         "foot"
+       ],
+       "tags": [
+        "wh",
+        "plural"
        ]
       },
       {
@@ -1744,6 +1882,9 @@ window.STARTERS_DATA = {
        "pre": "",
        "accept": [
         "happy"
+       ],
+       "tags": [
+        "wh"
        ]
       }
      ]
@@ -1877,27 +2018,42 @@ window.STARTERS_DATA = {
         {
          "n": 1,
          "say": "Where's the tree?",
-         "expect": "用手指"
+         "expect": "用手指",
+         "tags": [
+          "prep"
+         ]
         },
         {
          "n": 2,
          "say": "Where's the dog?",
-         "expect": "用手指"
+         "expect": "用手指",
+         "tags": [
+          "prep"
+         ]
         },
         {
          "n": 3,
          "say": "Where's the cake?",
-         "expect": "用手指"
+         "expect": "用手指",
+         "tags": [
+          "prep"
+         ]
         },
         {
          "n": 4,
          "say": "Put the shell under the tree.",
-         "expect": "把貝殼卡放到樹下"
+         "expect": "把貝殼卡放到樹下",
+         "tags": [
+          "prep"
+         ]
         },
         {
          "n": 5,
          "say": "Put the apple on the table.",
-         "expect": "把蘋果卡放到桌上"
+         "expect": "把蘋果卡放到桌上",
+         "tags": [
+          "prep"
+         ]
         }
        ]
       },
@@ -1908,27 +2064,42 @@ window.STARTERS_DATA = {
         {
          "n": 6,
          "say": "What's this? (指蛋糕)",
-         "expect": "cake"
+         "expect": "cake",
+         "tags": [
+          "vocab"
+         ]
         },
         {
          "n": 7,
          "say": "What colour is the ball?",
-         "expect": "red"
+         "expect": "red",
+         "tags": [
+          "colour"
+         ]
         },
         {
          "n": 8,
          "say": "How many children are there?",
-         "expect": "two"
+         "expect": "two",
+         "tags": [
+          "number"
+         ]
         },
         {
          "n": 9,
          "say": "What's the girl doing?",
-         "expect": "drawing（painting 也可）"
+         "expect": "drawing（painting 也可）",
+         "tags": [
+          "action"
+         ]
         },
         {
          "n": 10,
          "say": "Tell me about the dog.",
-         "expect": "It's brown. / It's under the tree.（說出一句就給分）"
+         "expect": "It's brown. / It's under the tree.（說出一句就給分）",
+         "tags": [
+          "wh"
+         ]
         }
        ]
       },
@@ -1939,17 +2110,26 @@ window.STARTERS_DATA = {
         {
          "n": 11,
          "say": "What's this? (拿貝殼卡)",
-         "expect": "shell"
+         "expect": "shell",
+         "tags": [
+          "vocab"
+         ]
         },
         {
          "n": 12,
          "say": "Have you got a cat?",
-         "expect": "Yes, I have. / No, I haven't."
+         "expect": "Yes, I have. / No, I haven't.",
+         "tags": [
+          "wh"
+         ]
         },
         {
          "n": 13,
          "say": "What's your favourite fruit?",
-         "expect": "任一水果"
+         "expect": "任一水果",
+         "tags": [
+          "wh"
+         ]
         }
        ]
       },
@@ -1960,22 +2140,35 @@ window.STARTERS_DATA = {
         {
          "n": 14,
          "say": "How old are you?",
-         "expect": "數字"
+         "expect": "數字",
+         "tags": [
+          "number"
+         ]
         },
         {
          "n": 15,
          "say": "Who's your friend?",
-         "expect": "名字"
+         "expect": "名字",
+         "tags": [
+          "name",
+          "wh"
+         ]
         },
         {
          "n": 16,
          "say": "What's your favourite colour?",
-         "expect": "顏色"
+         "expect": "顏色",
+         "tags": [
+          "colour"
+         ]
         },
         {
          "n": 17,
          "say": "Can you swim?",
-         "expect": "Yes, I can. / No, I can't."
+         "expect": "Yes, I can. / No, I can't.",
+         "tags": [
+          "wh"
+         ]
         }
        ]
       },
@@ -6166,5 +6359,241 @@ window.STARTERS_DATA = {
     }
    ]
   }
+ },
+ "advice": {
+  "note": "建議規則（04_分數區間建議_文字稿.md，太一 2026-11-29 確認「照建議」）。改話術或區間只改這裡。盾牌是估算，劍橋沒有公布換算。 超前（noRed）：只要有一個 Part 是紅色就降成穩定，避免聽力口說滿分把讀寫的大洞蓋掉。",
+  "partColour": {
+   "redMax": 2,
+   "yellowMax": 3,
+   "spRed": 50,
+   "spGreen": 80
+  },
+  "bands": [
+   {
+    "id": "ahead",
+    "min": 13,
+    "label": "超前",
+    "colour": "green",
+    "read": "已經接近滿分，剩下的是細節。",
+    "strategy": "每週一份官方題目，只修錯題；口說練「多講一句」。",
+    "books": "官方 Pre A1 Starters 4 為主，做完再加 Starters 3。",
+    "pace": "W2–W6 可以縮短題型教學，多出來的時間做完整模擬；考完可接著準備 Movers。",
+    "parent": "今天做了模擬考，孩子的基礎很好，大部分題型都已經會了。接下來會用官方題目練細節，目標是拿到最高分。",
+    "noRed": true
+   },
+   {
+    "id": "steady",
+    "min": 10,
+    "label": "穩定",
+    "colour": "blue",
+    "read": "大部分題型會了，有幾個弱點。",
+    "strategy": "弱點題型優先練，其餘維持手感。",
+    "books": "Mini Trainer 只做弱點 Part 的講解頁，加上官方 Starters 4。",
+    "pace": "照原本 8 週，但把紅色的 Part 提前到最近兩堂。",
+    "parent": "孩子大部分題型都會，{weak}這幾個地方需要加強，接下來幾週會先針對這些練。"
+   },
+   {
+    "id": "build",
+    "min": 7,
+    "label": "需加強",
+    "colour": "yellow",
+    "read": "題型還不熟，部分單字也不夠。",
+    "strategy": "照原規劃一週兩個題型，單字缺口同步補。",
+    "books": "Mini Trainer 整本照順序（第一份帶著做、第二份當 W6 小模擬），官方 Starters 4 留到 W7。",
+    "pace": "照原本 8 週。",
+    "parent": "這是孩子剛開始接觸劍橋的題型，有一些題型還不熟，這很正常。接下來會一週教兩種題型，在家每天用 App 練 10 分鐘，會穩定進步。"
+   },
+   {
+    "id": "base",
+    "min": 0,
+    "label": "基礎不足",
+    "colour": "red",
+    "read": "單字量、字母、數字還沒到位，題型還談不上。",
+    "strategy": "前 3 週先打底：字母名稱、數字 1–20、Starters 核心單字；題型從最簡單的開始（讀寫 P1、P3，聽力 P3）。",
+    "books": "Fun for Starters（第 4 版）挑主題單元，加上官方免費 Wordlist Picture Book 練看圖說字；Mini Trainer 從 W4 開始。",
+    "pace": "目標改成「每卷至少 2–3 盾、上考場不怕」，要先跟家長溝通期待。",
+    "parent": "這次模擬看得出孩子的單字和字母還需要先打底。劍橋兒童英檢沒有及格不及格，每個孩子都會拿到證書；我們前三週先把基礎補起來，再練題型，目標是讓他上考場不緊張、拿出真實程度。"
+   }
+  ],
+  "paperRules": {
+   "gap": "{paper}比另外兩卷低 2 盾以上：{paper}每堂課固定多給 15 分鐘。",
+   "spLow": "口說只有 {n} 盾：優先處理。W2 起每堂都練 10 分鐘問答，先背「自我介紹固定稿」。",
+   "rwLow": "讀寫比聽力低 2 盾以上：通常是拼字問題，看下面「錯題病根」的「拼字」。",
+   "lLow": "聽力比讀寫低 2 盾以上：通常是字母名稱、數字、人名聽不出來，看下面「錯題病根」的「字母」「數字」。"
+  },
+  "parts": {
+   "L1": {
+    "short": "聽名字找人",
+    "red": "人名 20 個先會「聽得出來」；動作詞（kick、ride、read、eat、fly a kite）配圖。",
+    "yellow": "上課先「說出圖上每個人在做什麼」，再聽；練抓「with the…／on the…」這種描述。",
+    "green": "做官方題維持。"
+   },
+   "L2": {
+    "short": "聽拼字和數字",
+    "red": "字母名稱一個一個重練（特別是 G/J、A/E/I、Y、W、double）；數字 1–20 聽寫。",
+    "yellow": "每堂開頭 3 分鐘「老師拼、學生寫」快問快答；練「How do you spell…?」。",
+    "green": "檢查大寫小寫有沒有寫清楚（不扣分，但要看得懂）。"
+   },
+   "L3": {
+    "short": "聽對話選圖",
+    "red": "先確認三張圖的單字都會說；教「先看圖、預測會聽到什麼」。",
+    "yellow": "練陷阱：先說不會／不是，最後才說答案（No, I can't… But I can…）。",
+    "green": "維持。"
+   },
+   "L4": {
+    "short": "聽指令塗色",
+    "red": "顏色 11 個＋介系詞 7 個（in/on/under/next to/in front of/behind/between）用實物擺放練。",
+    "yellow": "練 in front of ↔ behind 這組最常錯的；練「有一個不用塗」。",
+    "green": "維持。"
+   },
+   "RW1": {
+    "short": "看圖判斷對錯",
+    "red": "單複數概念（a cat ↔ cats）；看圖說「This is a…」。",
+    "yellow": "練「名稱對了但單複數錯」的陷阱。",
+    "green": "維持。"
+   },
+   "RW2": {
+    "short": "看圖寫 yes/no",
+    "red": "句子拆成「誰＋在做什麼＋在哪裡」三塊，逐塊比對圖。",
+    "yellow": "練數量、顏色、動作這三種常見錯法；提醒寫 yes/no，不是打勾打叉。",
+    "green": "維持。"
+   },
+   "RW3": {
+    "short": "拼字",
+    "red": "單字拼寫回到單字大冒險拼字磚和練習關卡「拼字練功」；先數格子數。",
+    "yellow": "練「先看格子數＋第一個字母」策略。",
+    "green": "維持。"
+   },
+   "RW4": {
+    "short": "讀短文填空",
+    "red": "先教「這題是抄，答案都在框裡」；讀懂空格前後的字。練習關卡「讀句填空」從第 0 層開始。",
+    "yellow": "練用單複數、a/an 判斷該選哪個字；抄完逐字母對一次。",
+    "green": "維持。"
+   },
+   "RW5": {
+    "short": "看圖故事回答問題",
+    "red": "疑問詞 who/what/where/how many/what colour 先教會；練「只寫一個字」。練習關卡「看圖回答」先做問句類型。",
+    "yellow": "練看圖找答案、不要寫整句；拼字要對。",
+    "green": "維持。"
+   },
+   "S1": {
+    "short": "指圖和擺放",
+    "red": "介系詞動作化（拿實物放 on/under/next to）；Where's the…? 用手指。",
+    "yellow": "練不熟的介系詞組合。",
+    "green": "維持。"
+   },
+   "S2": {
+    "short": "看圖回答",
+    "red": "What's this? / What colour? / How many? 一個字回答；What's he doing? 用 V-ing。",
+    "yellow": "練「Tell me about…」至少說兩句（It's red. It's on the table.）。",
+    "green": "練多說一點、加形容詞。"
+   },
+   "S3": {
+    "short": "小卡問答",
+    "red": "Have you got…? → Yes, I have. / No, I haven't. 句型練熟。",
+    "yellow": "練 favourite 問題要有固定答案。",
+    "green": "維持。"
+   },
+   "S4": {
+    "short": "回答關於自己的問題",
+    "red": "自我介紹固定稿：年齡、家人、朋友名字、最喜歡的顏色／動物／食物／運動、會不會游泳。",
+    "yellow": "練聽懂問題的變化（Who's your friend? ↔ What's your friend's name?）。",
+    "green": "維持。"
+   }
+  },
+  "obs": {
+   "silence": "沉默超過 5 秒 {n} 次：教 \"Sorry, I don't understand.\" / \"Pardon?\"，每堂演練。",
+   "quiet": "太小聲：練「大聲回答」遊戲。"
+  },
+  "tagMin": 2,
+  "tags": {
+   "letter": {
+    "zh": "字母",
+    "means": "字母名稱聽寫",
+    "practice": "每堂開頭老師拼、學生寫；G/J、A/E/I、Y 特別練。"
+   },
+   "number": {
+    "zh": "數字",
+    "means": "數字 1–20",
+    "practice": "數字聽寫、How many…? 數圖上東西。"
+   },
+   "name": {
+    "zh": "人名",
+    "means": "官方人名",
+    "practice": "人名配對、拼人名。"
+   },
+   "colour": {
+    "zh": "顏色",
+    "means": "11 個顏色",
+    "practice": "塗色、What colour…? 問答。"
+   },
+   "prep": {
+    "zh": "介系詞",
+    "means": "in/on/under/next to/in front of/behind/between",
+    "practice": "拿實物擺放、Where's the…? 用手指。"
+   },
+   "action": {
+    "zh": "動作",
+    "means": "現在進行式 V-ing",
+    "practice": "看圖說「He's riding…」。"
+   },
+   "plural": {
+    "zh": "單複數",
+    "means": "a/an、-s、不規則（feet、mice）",
+    "practice": "This is a… / These are… 打勾叉。"
+   },
+   "spell": {
+    "zh": "拼字",
+    "means": "意思對了，字母拼錯",
+    "practice": "練習關卡「拼字練功」＋單字大冒險拼字磚。"
+   },
+   "vocab": {
+    "zh": "單字量",
+    "means": "不認識這個字",
+    "practice": "把字排進單字大冒險。"
+   },
+   "wh": {
+    "zh": "疑問詞與句型",
+    "means": "who/what/where/how many、Have you got…?、Can you…?",
+    "practice": "練習關卡「看圖回答」的問句類型。"
+   },
+   "trap": {
+    "zh": "陷阱",
+    "means": "先否定後肯定、多一個干擾",
+    "practice": "聽完整句再選，不要聽到第一個字就選。"
+   }
+  },
+  "books": [
+   {
+    "name": "Pre A1 Starters 4（官方，三份全真題）",
+    "use": "W7 全真模擬＋W8 錯題回補；超前程度可以提早用。",
+    "have": true
+   },
+   {
+    "name": "Pre A1 Starters 3（官方，同為 2018 新格式）",
+    "use": "超前程度做完 Starters 4 之後。",
+    "have": true
+   },
+   {
+    "name": "Wordlist Picture Book（官方免費）",
+    "use": "每堂口說暖身、看圖說字。",
+    "have": true
+   },
+   {
+    "name": "Pre A1 Starters Mini Trainer",
+    "use": "W2–W6 題型教學主教材；穩定、需加強程度首選。",
+    "have": false
+   },
+   {
+    "name": "Fun for Starters（第 4 版）",
+    "use": "基礎不足時挑主題單元；考完想接 Movers 也能繼續。",
+    "have": false
+   },
+   {
+    "name": "Storyfun for Starters（第 2 版）",
+    "use": "選用；孩子覺得考題無聊時穿插。",
+    "have": false
+   }
+  ]
  }
 };
